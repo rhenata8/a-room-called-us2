@@ -9,7 +9,7 @@ export default function BirthdayBook() {
 
   return (
     <section className={styles.experience} aria-label="Birthday keepsake book">
-      <h1 className={styles.visuallyHidden}>Dear Ahimsa Jenar</h1>
+      <h1 className={styles.visuallyHidden}>With all my love</h1>
       <p className={styles.instruction}>
         {isOpen ? "The book is open" : "Click the cover to open"}
       </p>
@@ -37,10 +37,7 @@ export default function BirthdayBook() {
             onClick={() => setIsOpen((current) => !current)}
           >
             <span className={styles.coverFront}>
-              <span className={styles.titleLockup}>
-                <span className={styles.dear}>Dear</span>
-                <span className={styles.name}>Ahimsa Jenar</span>
-              </span>
+              <span className={styles.coverWithAll}>With all</span>
               <Image
                 src="/images/birthday-cover-photo.jpeg"
                 alt="Foto kenangan di sampul buku ulang tahun"
@@ -48,6 +45,21 @@ export default function BirthdayBook() {
                 height={1280}
                 className={styles.coverPhoto}
               />
+              <span className={styles.coverStars} aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+              </span>
+              <span className={styles.coverSprig} aria-hidden="true">
+                <svg viewBox="0 0 48 64" focusable="false">
+                  <path d="M8 59C18 46 23 34 39 11" />
+                  <path d="M18 44C9 44 6 39 7 33c7 0 12 3 11 11Z" />
+                  <path d="M24 34C24 26 29 22 36 22c0 7-4 12-12 12Z" />
+                  <path d="M31 22C23 20 21 15 23 9c7 2 11 6 8 13Z" />
+                  <path d="M13 51C13 44 17 40 23 39c0 6-3 10-10 12Z" />
+                </svg>
+              </span>
+              <span className={styles.coverMyLove}>my love</span>
             </span>
             <span className={styles.coverInside} aria-hidden="true" />
           </button>
