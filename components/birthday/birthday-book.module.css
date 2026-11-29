@@ -195,9 +195,12 @@
 
 .coverFront {
   background:
+    url("/images/brown-velvet-texture.png"),
     radial-gradient(ellipse at 56% 40%, rgba(149, 93, 61, 0.26), transparent 58%),
     repeating-linear-gradient(90deg, rgba(255, 230, 189, 0.025) 0 1px, transparent 1px 4px),
     linear-gradient(135deg, #704832 0%, #593626 42%, #41261f 100%);
+  background-blend-mode: soft-light, normal, normal, normal;
+  background-size: 240px 240px, auto, auto, auto;
   box-shadow:
     inset 2px 0 5px rgba(241, 211, 165, 0.22),
     inset -7px 0 12px rgba(28, 14, 11, 0.26),
