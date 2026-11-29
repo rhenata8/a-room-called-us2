@@ -2,8 +2,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import * as THREE from "three";
-import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 /* =========================================
    TEXTURE GENERATORS
@@ -135,63 +135,46 @@ function createRugTexture() {
   }, 1024, 768);
 }
 
-function createArtworkTexture(variant: number) {
-  const backgrounds = ["#fff4d9", "#ffeaf4", "#eafff6"];
-  const lineColors = ["#63b989", "#f17f99", "#b393ff"];
-
+function createBirthdayTexture() {
   return createCanvasTexture((ctx, width, height) => {
-    ctx.fillStyle = backgrounds[variant % backgrounds.length];
+    const background = ctx.createLinearGradient(0, 0, width, height);
+    background.addColorStop(0, "#fff9f1");
+    background.addColorStop(1, "#fce8e8");
+    ctx.fillStyle = background;
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = "rgba(190, 112, 145, 0.28)";
-    ctx.lineWidth = 6;
-    ctx.strokeRect(28, 28, width - 56, height - 56);
-
-    const drawFlower = (x: number, y: number, color: string) => {
-      for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI * 2 * i) / 6;
-
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle);
-
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.ellipse(0, -22, 14, 28, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-      }
-
-      ctx.fillStyle = "#ffd25a";
-      ctx.beginPath();
-      ctx.arc(x, y, 8, 0, Math.PI * 2);
-      ctx.fill();
-    };
-
-    ctx.strokeStyle = lineColors[variant % lineColors.length];
+    ctx.strokeStyle = "#c79664";
     ctx.lineWidth = 8;
-    ctx.lineCap = "round";
+    ctx.strokeRect(30, 30, width - 60, height - 60);
+    ctx.strokeStyle = "rgba(199, 150, 100, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, width - 96, height - 96);
 
-    ctx.beginPath();
-    ctx.moveTo(180, 700);
-    ctx.bezierCurveTo(220, 560, 300, 420, 320, 160);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(450, 700);
-    ctx.bezierCurveTo(430, 560, 400, 430, 470, 220);
-    ctx.stroke();
-
-    drawFlower(320, 160, "#ff96b2");
-    drawFlower(470, 220, "#ffbf73");
-    drawFlower(230, 340, "#9edfb8");
-    drawFlower(400, 430, "#c8b0ff");
-
-    ctx.fillStyle = "rgba(125, 89, 96, 0.82)";
-    ctx.font = "italic 30px Georgia";
+    const centerX = width / 2;
     ctx.textAlign = "center";
-    ctx.fillText("little joy", width / 2, height - 55);
+    ctx.fillStyle = "#b47a84";
+    ctx.font = "600 30px Arial";
+    ctx.letterSpacing = "8px";
+    ctx.fillText("A DAY TO CELEBRATE", centerX, 230);
+    ctx.fillStyle = "#774b58";
+    ctx.font = "italic 142px Georgia";
+    ctx.letterSpacing = "0px";
+    ctx.fillText("20th", centerX, 430);
+    ctx.fillStyle = "#ae6477";
+    ctx.font = "600 54px Arial";
+    ctx.letterSpacing = "12px";
+    ctx.fillText("BIRTHDAY", centerX, 520);
+
+    ctx.strokeStyle = "#d5a56f";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(centerX - 100, 590);
+    ctx.lineTo(centerX + 100, 590);
+    ctx.stroke();
+    ctx.fillStyle = "#b47a84";
+    ctx.font = "italic 34px Georgia";
+    ctx.letterSpacing = "0px";
+    ctx.fillText("your story, beautifully unfolding", centerX, 665);
   }, 640, 820);
 }
 
@@ -201,6 +184,7 @@ function createArtworkTexture(variant: number) {
 
 export default function LivingRoomScene() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -227,6 +211,7 @@ export default function LivingRoomScene() {
     );
 
     camera.position.set(0, 1.65, 5.5);
+    camera.rotation.order = "YXZ";
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -256,61 +241,69 @@ export default function LivingRoomScene() {
     renderer.domElement.tabIndex = 0;
     renderer.domElement.setAttribute(
       "aria-label",
-      "Interactive living room. Click or press Enter to explore; use WASD or arrow keys to move and the mouse to look around. Press Escape to exit."
+      "Interactive living room. Use WASD to walk, left and right arrows to look around, up and down arrows to tilt your view, and Enter to open the birthday frame when centered on it."
     );
 
     mount.appendChild(renderer.domElement);
 
     /* =========================================
-       FIRST-PERSON WALK CONTROLS
+       KEYBOARD-ONLY FIRST-PERSON CONTROLS
     ========================================= */
 
-    const controls = new PointerLockControls(
-      camera,
-      renderer.domElement
-    );
-
-    controls.pointerSpeed = 0.8;
-    let controlsChanged = false;
-    controls.addEventListener("change", () => {
-      controlsChanged = true;
-    });
-    controls.addEventListener("lock", () => {
-      renderer.domElement.classList.add("is-pointer-locked");
-    });
-    controls.addEventListener("unlock", () => {
-      renderer.domElement.classList.remove("is-pointer-locked");
-    });
-
+    let yaw = 0;
+    let pitch = 0;
     const pressedKeys = new Set<string>();
-    const movementKeys = new Set([
+    const controlKeys = new Set([
       "w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright",
     ]);
+    let birthdayFrame: THREE.Group | null = null;
+    const frameRaycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    const openBirthdayPage = () => router.push("/birthday");
+    const hitBirthdayFrame = (x: number, y: number) => {
+      if (!birthdayFrame) return false;
+      frameRaycaster.setFromCamera(new THREE.Vector2(x, y), camera);
+      return frameRaycaster.intersectObject(birthdayFrame, true).length > 0;
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
-      if (!controls.isLocked || !movementKeys.has(key)) return;
-      event.preventDefault();
-      pressedKeys.add(key);
+      if (controlKeys.has(key)) {
+        event.preventDefault();
+        pressedKeys.add(key);
+        return;
+      }
+      if (key === "enter" && hitBirthdayFrame(0, 0)) {
+        event.preventDefault();
+        openBirthdayPage();
+      }
     };
     const onKeyUp = (event: KeyboardEvent) => {
       pressedKeys.delete(event.key.toLowerCase());
     };
     const onBlur = () => pressedKeys.clear();
-    const onCanvasClick = () => {
-      if (!controls.isLocked) controls.lock();
+    const onCanvasClick = (event: MouseEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      ndc.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      if (hitBirthdayFrame(ndc.x, ndc.y)) openBirthdayPage();
     };
-    const onCanvasKeyDown = (event: KeyboardEvent) => {
-      if (!controls.isLocked && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        controls.lock();
-      }
+    const onCanvasPointerMove = (event: PointerEvent) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      ndc.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1
+      );
+      renderer.domElement.style.cursor =
+        hitBirthdayFrame(ndc.x, ndc.y) ? "pointer" : "default";
     };
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", onBlur);
     renderer.domElement.addEventListener("click", onCanvasClick);
-    renderer.domElement.addEventListener("keydown", onCanvasKeyDown);
+    renderer.domElement.addEventListener("pointermove", onCanvasPointerMove);
 
     /* =========================================
        LIGHTS
@@ -370,11 +363,7 @@ export default function LivingRoomScene() {
     const woodTexture = createWoodTexture();
     const rugTexture = createRugTexture();
 
-    const artTextures = [
-      createArtworkTexture(0),
-      createArtworkTexture(1),
-      createArtworkTexture(2),
-    ];
+    const birthdayTexture = createBirthdayTexture();
 
     /* =========================================
        MATERIALS
@@ -774,11 +763,10 @@ export default function LivingRoomScene() {
       frame.add(art);
 
       room.add(frame);
+      return frame;
     }
 
-    createWallFrame(-1.9, 4.15, -6.92, artTextures[0]);
-    createWallFrame(0, 4.15, -6.92, artTextures[1]);
-    createWallFrame(1.9, 4.15, -6.92, artTextures[2]);
+    birthdayFrame = createWallFrame(0, 4.15, -6.92, birthdayTexture);
 
     /* =========================================
        SOFA
@@ -1623,8 +1611,6 @@ export default function LivingRoomScene() {
       });
     });
 
-    createWallFrame(-4.3, 3.65, 6.9, artTextures[1]);
-    createWallFrame(4.3, 3.65, 6.9, artTextures[0]);
 
     const ottoman = new THREE.Group();
 
@@ -1732,27 +1718,48 @@ export default function LivingRoomScene() {
       previousTime = timestamp;
       elapsed += delta;
 
-      let cameraChanged = controlsChanged;
-      controlsChanged = false;
-      if (controls.isLocked && pressedKeys.size > 0) {
-        const forwardInput =
-          Number(pressedKeys.has("w") || pressedKeys.has("arrowup")) -
-          Number(pressedKeys.has("s") || pressedKeys.has("arrowdown"));
-        const rightInput =
-          Number(pressedKeys.has("d") || pressedKeys.has("arrowright")) -
-          Number(pressedKeys.has("a") || pressedKeys.has("arrowleft"));
+      let cameraChanged = false;
+      const turnSpeed = 1.7 * delta;
+      if (pressedKeys.has("arrowleft")) {
+        yaw += turnSpeed;
+        cameraChanged = true;
+      }
+      if (pressedKeys.has("arrowright")) {
+        yaw -= turnSpeed;
+        cameraChanged = true;
+      }
+      if (pressedKeys.has("arrowup")) {
+        pitch = THREE.MathUtils.clamp(pitch + turnSpeed, -1.25, 1.25);
+        cameraChanged = true;
+      }
+      if (pressedKeys.has("arrowdown")) {
+        pitch = THREE.MathUtils.clamp(pitch - turnSpeed, -1.25, 1.25);
+        cameraChanged = true;
+      }
+      camera.rotation.set(pitch, yaw, 0, "YXZ");
+
+      const forwardInput =
+        Number(pressedKeys.has("w")) - Number(pressedKeys.has("s"));
+      const rightInput =
+        Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
+      if (forwardInput || rightInput) {
         const inputLength = Math.hypot(forwardInput, rightInput) || 1;
         const distance = 3.2 * delta / inputLength;
-
-        if (forwardInput) controls.moveForward(forwardInput * distance);
-        if (rightInput) controls.moveRight(rightInput * distance);
+        const forwardX = -Math.sin(yaw);
+        const forwardZ = -Math.cos(yaw);
+        const rightX = Math.cos(yaw);
+        const rightZ = -Math.sin(yaw);
+        camera.position.x +=
+          (forwardX * forwardInput + rightX * rightInput) * distance;
+        camera.position.z +=
+          (forwardZ * forwardInput + rightZ * rightInput) * distance;
 
         const wallLimit = 6.35;
         camera.position.x = THREE.MathUtils.clamp(camera.position.x, -wallLimit, wallLimit);
         camera.position.z = THREE.MathUtils.clamp(camera.position.z, -wallLimit, wallLimit);
-        camera.position.y = 1.65;
         cameraChanged = true;
       }
+      camera.position.y = 1.65;
 
       /* =========================================
          AMBIENT ANIMATIONS
@@ -1771,7 +1778,7 @@ export default function LivingRoomScene() {
           1.15 + Math.sin(elapsed * 2.1) * 0.05;
       }
 
-      // Preserve full-rate walking and mouse look; ambient animation only needs 30 FPS.
+      // Preserve full-rate keyboard camera controls; ambient animation only needs 30 FPS.
       if (
         cameraChanged ||
         timestamp - lastRenderTime >= idleRenderInterval
@@ -1793,12 +1800,11 @@ export default function LivingRoomScene() {
       window.cancelAnimationFrame(frameId);
 
       resizeObserver.disconnect();
-      controls.dispose();
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
       renderer.domElement.removeEventListener("click", onCanvasClick);
-      renderer.domElement.removeEventListener("keydown", onCanvasKeyDown);
+      renderer.domElement.removeEventListener("pointermove", onCanvasPointerMove);
 
       const geometries = new Set<THREE.BufferGeometry>();
       const materials = new Set<THREE.Material>();
@@ -1861,14 +1867,14 @@ export default function LivingRoomScene() {
         mount.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [router]);
 
   return (
     <div
       ref={mountRef}
       className="living-room-canvas"
-      role="img"
-      aria-label="Interactive pink 3D living room. Click to enter, move with WASD or arrow keys, look with the mouse, and press Escape to exit."
+      role="group"
+      aria-label="Interactive pink 3D living room. Use WASD to walk, arrow keys to look around, and Enter to open the birthday frame when it is centered."
       style={{
         position: "absolute",
         inset: 0,

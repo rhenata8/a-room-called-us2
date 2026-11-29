@@ -36,13 +36,14 @@ export default function LivingRoomExperience() {
       </section>
 
       <aside className={styles.cameraHint} aria-label="Living room camera controls">
-        <span className={styles.cameraHintLabel}>WALK AROUND</span>
-        <span>Click to explore · WASD / arrows move · Mouse to look · Esc to exit</span>
+        <span className={styles.cameraHintLabel}>KEYBOARD CONTROLS</span>
+        <span>WASD move · ← / → look · ↑ / ↓ tilt</span>
+        <span>Center the birthday frame and press Enter to open it</span>
       </aside>
 
       <footer className={styles.footer}>
         <span>MADE OF LITTLE MOMENTS</span>
-        <span className={styles.cursorHint}>MOVE FREELY AROUND THE ROOM</span>
+        <span className={styles.cursorHint}>20TH BIRTHDAY · PRESS ENTER TO OPEN</span>
         <span>KEPT JUST FOR US ♡</span>
       </footer>
     </main>
