@@ -234,9 +234,12 @@ export default function LivingRoomScene() {
       powerPreference: "high-performance",
     });
 
-    renderer.setPixelRatio(
-      Math.min(window.devicePixelRatio || 1, 1.8)
-    );
+    const getPixelRatio = () =>
+      Math.min(
+        window.devicePixelRatio || 1,
+        mount.clientWidth < 640 ? 1.15 : 1.35
+      );
+    renderer.setPixelRatio(getPixelRatio());
 
     renderer.setSize(mount.clientWidth, mount.clientHeight);
 
@@ -303,7 +306,7 @@ export default function LivingRoomScene() {
     keyLight.position.set(-5, 8, 6);
     keyLight.castShadow = true;
 
-    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.left = -12;
     keyLight.shadow.camera.right = 12;
     keyLight.shadow.camera.top = 12;
@@ -1673,9 +1676,7 @@ export default function LivingRoomScene() {
 
       camera.updateProjectionMatrix();
 
-      renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio || 1, 1.8)
-      );
+      renderer.setPixelRatio(getPixelRatio());
 
       renderer.setSize(width, height);
     });
@@ -1692,6 +1693,8 @@ export default function LivingRoomScene() {
 
     let elapsed = 0;
     let previousTime = 0;
+    let lastRenderTime = 0;
+    const idleRenderInterval = 1000 / 30;
 
     const animate = (timestamp: number) => {
       if (disposed) return;
@@ -1706,7 +1709,7 @@ export default function LivingRoomScene() {
       previousTime = timestamp;
       elapsed += delta;
 
-      controls.update();
+      const cameraChanged = controls.update();
 
       /* =========================================
          AMBIENT ANIMATIONS
@@ -1725,7 +1728,14 @@ export default function LivingRoomScene() {
           1.15 + Math.sin(elapsed * 2.1) * 0.05;
       }
 
-      renderer.render(scene, camera);
+      // Preserve full-rate camera movement; ambient animation only needs 30 FPS.
+      if (
+        cameraChanged ||
+        timestamp - lastRenderTime >= idleRenderInterval
+      ) {
+        renderer.render(scene, camera);
+        lastRenderTime = timestamp;
+      }
     };
 
     frameId = window.requestAnimationFrame(animate);
