@@ -238,10 +238,12 @@ export default function LivingRoomScene() {
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
+    renderer.domElement.style.touchAction = "none";
+    renderer.domElement.style.cursor = "grab";
     renderer.domElement.tabIndex = 0;
     renderer.domElement.setAttribute(
       "aria-label",
-      "Interactive living room. Use up and down arrows or W and S to move forward and backward, A and D to strafe, left and right arrows to look around, and Enter to open the birthday frame when centered on it."
+      "Interactive living room. Drag to look around and tilt up or down. Keyboard alternative: up and down arrows or W and S move forward and backward, A and D strafe, left and right arrows turn, and Enter opens the centered birthday frame."
     );
 
     mount.appendChild(renderer.domElement);
@@ -251,6 +253,7 @@ export default function LivingRoomScene() {
     ========================================= */
 
     let yaw = 0;
+    let pitch = 0;
     const pressedKeys = new Set<string>();
     const controlKeys = new Set([
       "w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright",
@@ -258,6 +261,14 @@ export default function LivingRoomScene() {
     let birthdayFrame: THREE.Group | null = null;
     const frameRaycaster = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
+    let cameraLookChanged = false;
+    let activePointerId: number | null = null;
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let previousPointerX = 0;
+    let previousPointerY = 0;
+    let isDragging = false;
+    let suppressNextClick = false;
     const openBirthdayPage = () => router.push("/birthday");
     const hitBirthdayFrame = (x: number, y: number) => {
       if (!birthdayFrame) return false;
@@ -281,6 +292,10 @@ export default function LivingRoomScene() {
     };
     const onBlur = () => pressedKeys.clear();
     const onCanvasClick = (event: MouseEvent) => {
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        return;
+      }
       const rect = renderer.domElement.getBoundingClientRect();
       ndc.set(
         ((event.clientX - rect.left) / rect.width) * 2 - 1,
@@ -288,21 +303,71 @@ export default function LivingRoomScene() {
       );
       if (hitBirthdayFrame(ndc.x, ndc.y)) openBirthdayPage();
     };
+    const onCanvasPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      activePointerId = event.pointerId;
+      pointerStartX = previousPointerX = event.clientX;
+      pointerStartY = previousPointerY = event.clientY;
+      isDragging = false;
+      suppressNextClick = false;
+      renderer.domElement.style.cursor = "grabbing";
+      renderer.domElement.setPointerCapture(event.pointerId);
+    };
     const onCanvasPointerMove = (event: PointerEvent) => {
+      if (event.pointerId === activePointerId) {
+        const totalX = event.clientX - pointerStartX;
+        const totalY = event.clientY - pointerStartY;
+        if (Math.hypot(totalX, totalY) > 3) {
+          isDragging = true;
+          suppressNextClick = true;
+          const deltaX = event.clientX - previousPointerX;
+          const deltaY = event.clientY - previousPointerY;
+          const sensitivity = 0.004;
+          yaw -= deltaX * sensitivity;
+          pitch = THREE.MathUtils.clamp(
+            pitch - deltaY * sensitivity,
+            -1.2,
+            1.2
+          );
+          cameraLookChanged = true;
+        }
+        previousPointerX = event.clientX;
+        previousPointerY = event.clientY;
+        return;
+      }
+
       const rect = renderer.domElement.getBoundingClientRect();
       ndc.set(
         ((event.clientX - rect.left) / rect.width) * 2 - 1,
         -((event.clientY - rect.top) / rect.height) * 2 + 1
       );
       renderer.domElement.style.cursor =
-        hitBirthdayFrame(ndc.x, ndc.y) ? "pointer" : "default";
+        hitBirthdayFrame(ndc.x, ndc.y) ? "pointer" : "grab";
+    };
+    const onCanvasPointerUp = (event: PointerEvent) => {
+      if (event.pointerId !== activePointerId) return;
+      if (renderer.domElement.hasPointerCapture(event.pointerId)) {
+        renderer.domElement.releasePointerCapture(event.pointerId);
+      }
+      activePointerId = null;
+      renderer.domElement.style.cursor = isDragging ? "grab" : "default";
+    };
+    const onCanvasPointerCancel = (event: PointerEvent) => {
+      if (event.pointerId !== activePointerId) return;
+      activePointerId = null;
+      isDragging = false;
+      suppressNextClick = false;
+      renderer.domElement.style.cursor = "grab";
     };
 
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);
     window.addEventListener("blur", onBlur);
     renderer.domElement.addEventListener("click", onCanvasClick);
+    renderer.domElement.addEventListener("pointerdown", onCanvasPointerDown);
     renderer.domElement.addEventListener("pointermove", onCanvasPointerMove);
+    renderer.domElement.addEventListener("pointerup", onCanvasPointerUp);
+    renderer.domElement.addEventListener("pointercancel", onCanvasPointerCancel);
 
     /* =========================================
        LIGHTS
@@ -1717,7 +1782,8 @@ export default function LivingRoomScene() {
       previousTime = timestamp;
       elapsed += delta;
 
-      let cameraChanged = false;
+      let cameraChanged = cameraLookChanged;
+      cameraLookChanged = false;
       const turnSpeed = 1.7 * delta;
       if (pressedKeys.has("arrowleft")) {
         yaw += turnSpeed;
@@ -1727,7 +1793,7 @@ export default function LivingRoomScene() {
         yaw -= turnSpeed;
         cameraChanged = true;
       }
-      camera.rotation.set(0, yaw, 0, "YXZ");
+      camera.rotation.set(pitch, yaw, 0, "YXZ");
 
       const forwardInput =
         Number(pressedKeys.has("w") || pressedKeys.has("arrowup")) -
@@ -1796,7 +1862,10 @@ export default function LivingRoomScene() {
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
       renderer.domElement.removeEventListener("click", onCanvasClick);
+      renderer.domElement.removeEventListener("pointerdown", onCanvasPointerDown);
       renderer.domElement.removeEventListener("pointermove", onCanvasPointerMove);
+      renderer.domElement.removeEventListener("pointerup", onCanvasPointerUp);
+      renderer.domElement.removeEventListener("pointercancel", onCanvasPointerCancel);
 
       const geometries = new Set<THREE.BufferGeometry>();
       const materials = new Set<THREE.Material>();
@@ -1866,7 +1935,7 @@ export default function LivingRoomScene() {
       ref={mountRef}
       className="living-room-canvas"
       role="group"
-      aria-label="Interactive pink 3D living room. Use up and down arrows or W and S to move forward and backward, A and D to strafe, left and right arrows to look around, and Enter to open the birthday frame when it is centered."
+      aria-label="Interactive pink 3D living room. Drag to look around and tilt up or down. Keyboard alternative: up and down arrows or W and S move forward and backward, A and D strafe, left and right arrows turn, and Enter opens the centered birthday frame."
       style={{
         position: "absolute",
         inset: 0,
