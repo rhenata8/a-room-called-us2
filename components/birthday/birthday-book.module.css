@@ -189,18 +189,33 @@
 }
 
 .coverWithAll {
-  top: 37%;
-  font-size: clamp(27px, 5vw, 46px);
+  top: 30%;
+  left: 47%;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.coverScript {
+  font-size: clamp(25px, 3.8vw, 38px);
+}
+
+.coverPlain {
+  color: #f2dfd2;
+  font: 400 clamp(13px, 1.8vw, 17px)/1 Georgia, "Times New Roman", serif;
 }
 
 .coverMyLove {
-  top: 70%;
-  font-size: clamp(29px, 5.4vw, 50px);
+  top: 63%;
+  left: 53%;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
 }
 
 .coverPhoto {
   position: absolute;
-  top: 55%;
+  top: 50%;
   left: 50%;
   z-index: 1;
   width: 29%;
@@ -216,8 +231,8 @@
 
 .coverStars {
   position: absolute;
-  top: 39%;
-  left: 62%;
+  top: 35%;
+  left: 63%;
   z-index: 3;
   display: flex;
   align-items: flex-start;
@@ -234,11 +249,11 @@
 
 .coverSprig {
   position: absolute;
-  top: 59%;
-  left: 32%;
+  top: 51%;
+  left: 34%;
   z-index: 3;
-  width: 11%;
-  max-width: 46px;
+  width: 8%;
+  max-width: 34px;
   color: #e8cdb8;
   filter: drop-shadow(0 1px 3px rgba(22, 5, 10, 0.4));
 }

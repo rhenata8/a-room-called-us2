@@ -9,7 +9,7 @@ export default function BirthdayBook() {
 
   return (
     <section className={styles.experience} aria-label="Birthday keepsake book">
-      <h1 className={styles.visuallyHidden}>With all my love</h1>
+      <h1 className={styles.visuallyHidden}>With all my Love</h1>
       <p className={styles.instruction}>
         {isOpen ? "The book is open" : "Click the cover to open"}
       </p>
@@ -37,7 +37,10 @@ export default function BirthdayBook() {
             onClick={() => setIsOpen((current) => !current)}
           >
             <span className={styles.coverFront}>
-              <span className={styles.coverWithAll}>With all</span>
+              <span className={styles.coverWithAll}>
+                <span className={styles.coverScript}>With</span>
+                <span className={styles.coverPlain}>all</span>
+              </span>
               <Image
                 src="/images/birthday-cover-photo.jpeg"
                 alt="Foto kenangan di sampul buku ulang tahun"
@@ -59,7 +62,10 @@ export default function BirthdayBook() {
                   <path d="M13 51C13 44 17 40 23 39c0 6-3 10-10 12Z" />
                 </svg>
               </span>
-              <span className={styles.coverMyLove}>my love</span>
+              <span className={styles.coverMyLove}>
+                <span className={styles.coverPlain}>my</span>
+                <span className={styles.coverScript}>Love</span>
+              </span>
             </span>
             <span className={styles.coverInside} aria-hidden="true" />
           </button>
