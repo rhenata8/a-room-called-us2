@@ -136,46 +136,96 @@ function createRugTexture() {
 }
 
 function createBirthdayTexture() {
-  return createCanvasTexture((ctx, width, height) => {
-    const background = ctx.createLinearGradient(0, 0, width, height);
-    background.addColorStop(0, "#fff9f1");
-    background.addColorStop(1, "#fce8e8");
-    ctx.fillStyle = background;
+  const photoBox = { x: 205, y: 270, width: 490, height: 365 };
+  const texture = createCanvasTexture((ctx, width, height) => {
+    ctx.fillStyle = "#fffdf9";
     ctx.fillRect(0, 0, width, height);
-
-    ctx.strokeStyle = "#c79664";
-    ctx.lineWidth = 8;
-    ctx.strokeRect(30, 30, width - 60, height - 60);
-    ctx.strokeStyle = "rgba(199, 150, 100, 0.35)";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(48, 48, width - 96, height - 96);
-
-    const centerX = width / 2;
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#b47a84";
-    ctx.font = "600 30px Arial";
-    ctx.letterSpacing = "8px";
-    ctx.fillText("A DAY TO CELEBRATE", centerX, 230);
-    ctx.fillStyle = "#774b58";
-    ctx.font = "italic 142px Georgia";
-    ctx.letterSpacing = "0px";
-    ctx.fillText("20th", centerX, 430);
-    ctx.fillStyle = "#ae6477";
-    ctx.font = "600 54px Arial";
-    ctx.letterSpacing = "12px";
-    ctx.fillText("BIRTHDAY", centerX, 520);
-
-    ctx.strokeStyle = "#d5a56f";
+    ctx.strokeStyle = "#eadfd5";
     ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(centerX - 100, 590);
-    ctx.lineTo(centerX + 100, 590);
-    ctx.stroke();
-    ctx.fillStyle = "#b47a84";
+    ctx.strokeRect(18, 18, width - 36, height - 36);
+
+    const drawLetterTiles = (
+      word: string,
+      top: number,
+      tileSize: number,
+      gap: number,
+      fontSize: number
+    ) => {
+      const totalWidth = word.length * tileSize + (word.length - 1) * gap;
+      const startX = (width - totalWidth) / 2;
+      [...word].forEach((letter, index) => {
+        const x = startX + index * (tileSize + gap);
+        ctx.fillStyle = "#e4c49e";
+        ctx.fillRect(x, top, tileSize, tileSize);
+        ctx.strokeStyle = "rgba(144, 105, 75, 0.22)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 2, top + 2, tileSize - 4, tileSize - 4);
+        ctx.fillStyle = "#4a4039";
+        ctx.font = `600 ${fontSize}px Georgia`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(letter, x + tileSize / 2, top + tileSize / 2 + 2);
+      });
+    };
+
+    drawLetterTiles("HAPPY", 54, 74, 8, 49);
+    drawLetterTiles("BIRTHDAY", 139, 58, 5, 40);
+
+    ctx.fillStyle = "#f4a8bb";
+    ctx.fillRect(photoBox.x - 9, photoBox.y - 9, photoBox.width + 18, photoBox.height + 18);
+    ctx.fillStyle = "#f8d8df";
+    ctx.fillRect(photoBox.x, photoBox.y, photoBox.width, photoBox.height);
+    ctx.strokeStyle = "#fffdf9";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(photoBox.x + 4, photoBox.y + 4, photoBox.width - 8, photoBox.height - 8);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#a66577";
     ctx.font = "italic 34px Georgia";
-    ctx.letterSpacing = "0px";
-    ctx.fillText("your story, beautifully unfolding", centerX, 665);
-  }, 640, 820);
+    ctx.fillText("your photo goes here", width / 2, photoBox.y + photoBox.height / 2);
+
+    ctx.fillStyle = "#eea8bb";
+    ctx.font = "italic 148px Georgia";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("22", 300, 825);
+    ctx.fillStyle = "#9a6870";
+    ctx.font = "600 31px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText("A DAY", 475, 745);
+    ctx.fillText("ALL ABOUT YOU", 475, 790);
+    ctx.fillStyle = "#ba8991";
+    ctx.font = "italic 24px Georgia";
+    ctx.fillText("made with love", 475, 835);
+  }, 900, 900);
+
+  const photo = new Image();
+  photo.onload = () => {
+    const canvas = texture.image as HTMLCanvasElement;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const scale = Math.min(
+      photoBox.width / photo.naturalWidth,
+      photoBox.height / photo.naturalHeight
+    );
+    const renderWidth = photo.naturalWidth * scale;
+    const renderHeight = photo.naturalHeight * scale;
+    ctx.drawImage(
+      photo,
+      photoBox.x + (photoBox.width - renderWidth) / 2,
+      photoBox.y + (photoBox.height - renderHeight) / 2,
+      renderWidth,
+      renderHeight
+    );
+    ctx.strokeStyle = "#fffdf9";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(photoBox.x + 4, photoBox.y + 4, photoBox.width - 8, photoBox.height - 8);
+    texture.needsUpdate = true;
+  };
+  photo.src = "/images/partner-birthday.jpg";
+
+  return texture;
 }
 
 /* =========================================
@@ -806,24 +856,24 @@ export default function LivingRoomScene() {
       frame.position.set(x, y, z);
 
       addRoundedBox(
-        frame, 1.48, 2.12, 0.14,
-        0.06, walnutMaterial, 0, 0, 0
+        frame, 2.8, 2.8, 0.2,
+        0.07, creamMaterial, 0, 0, 0
       );
 
       addRoundedBox(
-        frame, 1.32, 1.96, 0.05,
-        0.025, creamMaterial, 0, 0, 0.08
+        frame, 2.62, 2.62, 0.05,
+        0.035, creamMaterial, 0, 0, 0.12
       );
 
       const art = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.16, 1.76),
+        new THREE.PlaneGeometry(2.48, 2.48),
         new THREE.MeshStandardMaterial({
           map: texture,
           roughness: 0.95,
         })
       );
 
-      art.position.z = 0.11;
+      art.position.z = 0.16;
       frame.add(art);
 
       room.add(frame);
