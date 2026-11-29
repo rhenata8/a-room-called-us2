@@ -150,28 +150,50 @@
 }
 
 .coverFront {
-  background-color: #593626;
-  background-image: url("/images/brown-velvet-texture.png");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-blend-mode: soft-light;
-  background-size: cover;
+  background-color: #641b2b;
+  background-image:
+    radial-gradient(ellipse at 50% 36%, rgba(163, 73, 87, 0.22), transparent 68%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(35, 5, 14, 0.3) 0 1px,
+      rgba(255, 224, 208, 0.08) 2px 3px,
+      rgba(34, 5, 13, 0.18) 4px,
+      transparent 7px
+    );
+  background-size: 100% 100%;
   box-shadow: 7px 8px 18px rgba(41, 21, 16, 0.2);
   color: #f2dfbd;
   transform: translateZ(4px);
 }
 
 .titleLockup {
-  position: relative;
+  position: absolute;
+  top: 21%;
+  left: 50%;
   z-index: 1;
   display: flex;
   max-width: 82%;
   flex-direction: column;
   align-items: center;
   gap: clamp(4px, 1vw, 12px);
-  margin-top: -2%;
+  margin-top: 0;
   text-align: center;
   text-shadow: 0 2px 8px rgba(27, 14, 11, 0.22);
+  transform: translateX(-50%);
+}
+
+.coverPhoto {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 36%;
+  max-width: 150px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border: 2px solid rgba(242, 223, 189, 0.86);
+  object-fit: cover;
+  box-shadow: 0 5px 16px rgba(20, 5, 9, 0.36);
+  transform: translate(-50%, -50%);
 }
 
 .dear {

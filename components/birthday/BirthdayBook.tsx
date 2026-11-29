@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import styles from "./birthday-book.module.css";
 
@@ -40,6 +41,13 @@ export default function BirthdayBook() {
                 <span className={styles.dear}>Dear</span>
                 <span className={styles.name}>Ahimsa Jenar</span>
               </span>
+              <Image
+                src="/images/birthday-cover-photo.jpeg"
+                alt="Foto kenangan di sampul buku ulang tahun"
+                width={960}
+                height={1280}
+                className={styles.coverPhoto}
+              />
             </span>
             <span className={styles.coverInside} aria-hidden="true" />
           </button>
