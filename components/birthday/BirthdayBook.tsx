@@ -28,12 +28,13 @@ export default function BirthdayBook() {
                 <span>(3) something</span>
                 <span>(4) for you!</span>
               </div>
-              <span className={`${styles.pageArrow} ${styles.leftArrow}`} aria-hidden="true">↶</span>
             </div>
             <div className={`${styles.page} ${styles.rightPage}`}>
               <div className={styles.calendar} aria-label="Calendar with the birthday on the 3rd">
                 <div className={styles.calendarCell}><span>1</span></div>
                 <div className={styles.calendarCell}><span>2</span></div>
+                <div className={styles.calendarCell}><span>4</span></div>
+                <div className={styles.calendarCell}><span>5</span></div>
                 <div className={`${styles.calendarCell} ${styles.birthdayCell}`}>
                   <span className={styles.birthdayDate}>3</span>
                   <svg className={styles.cake} viewBox="0 0 180 130" role="img" aria-label="Birthday cake with a candle">
@@ -49,17 +50,14 @@ export default function BirthdayBook() {
                     </g>
                     <path d="M84 3c-5 6 5 8 0 14" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
                   </svg>
-                  <span className={styles.birthdayMessage}>It’s her<br />birthday!</span>
+                  <span className={styles.birthdayMessage}>It’s his<br />birthday!</span>
                   <span className={styles.heart} aria-hidden="true">♥</span>
                 </div>
-                <div className={styles.calendarCell}><span>4</span></div>
-                <div className={styles.calendarCell}><span>5</span></div>
                 <div className={styles.calendarCell}><span>6</span></div>
                 <div className={styles.calendarCell}><span>7</span></div>
                 <div className={styles.calendarCell}><span>8</span></div>
                 <div className={styles.calendarCell}><span>9</span></div>
               </div>
-              <span className={`${styles.pageArrow} ${styles.rightArrow}`} aria-hidden="true">↷</span>
             </div>
           </div>
 

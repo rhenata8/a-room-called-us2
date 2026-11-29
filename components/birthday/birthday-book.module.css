@@ -106,17 +106,6 @@
 .noteLines span:nth-child(3) { top: 53%; left: 15%; }
 .noteLines span:nth-child(4) { top: 72%; right: 23%; }
 
-.pageArrow {
-  position: absolute;
-  bottom: 2%;
-  color: #261710;
-  font: 700 clamp(26px, 4vw, 42px)/1 Arial, sans-serif;
-  text-shadow: 1px 2px 0 rgba(0, 0, 0, 0.18);
-}
-
-.leftArrow { left: 2%; }
-.rightArrow { right: 3%; }
-
 .calendar {
   position: absolute;
   inset: -3% -7% -2% -5%;
@@ -148,37 +137,40 @@
 
 .birthdayDate {
   z-index: 1;
-  top: 4% !important;
-  right: 8% !important;
+  top: 6% !important;
+  right: auto !important;
+  left: 50%;
   color: #f5dfc9;
-  font-size: clamp(10px, 1.6vw, 17px);
+  font-size: clamp(13px, 2vw, 22px);
+  transform: translateX(-50%);
 }
 
 .cake {
   position: absolute;
-  top: 25%;
-  left: 4%;
-  width: 61%;
-  height: 65%;
+  top: 38%;
+  left: 11%;
+  width: 78%;
+  height: 48%;
   color: #f5dfc9;
 }
 
 .birthdayMessage {
   position: absolute;
-  top: 43%;
-  right: 3%;
+  top: 19%;
+  left: 0;
+  width: 100%;
   color: #f5dfc9;
-  font: italic 600 clamp(8px, 1.15vw, 13px)/1.05 "Parisienne", "Segoe Print", cursive;
+  font: italic 600 clamp(10px, 1.6vw, 17px)/1.05 "Parisienne", "Segoe Print", cursive;
   text-align: center;
-  transform: rotate(3deg);
+  transform: rotate(2deg);
 }
 
 .heart {
   position: absolute;
   top: 31%;
-  right: 9%;
+  right: 12%;
   color: #f5dfc9;
-  font-size: clamp(7px, 1vw, 11px);
+  font-size: clamp(8px, 1.2vw, 13px);
 }
 
 .spine {
