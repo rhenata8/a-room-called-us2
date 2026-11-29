@@ -188,10 +188,14 @@ function createBirthdayTexture() {
     ctx.font = "italic 34px Georgia";
     ctx.fillText("your photo goes here", width / 2, photoBox.y + photoBox.height / 2);
 
-    ctx.fillStyle = "#eea8bb";
-    ctx.font = "italic 164px Georgia";
+    ctx.font = "700 190px Georgia";
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#8d3d55";
+    ctx.strokeText("22", 230, 912);
+    ctx.fillStyle = "#b83f62";
     ctx.fillText("22", 230, 912);
     ctx.fillStyle = "#9a6870";
     ctx.font = "600 27px Arial";
