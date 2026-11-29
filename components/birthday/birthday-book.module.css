@@ -152,8 +152,10 @@
 .coverFront {
   background-color: #593626;
   background-image: url("/images/brown-velvet-texture.png");
+  background-position: center;
+  background-repeat: no-repeat;
   background-blend-mode: soft-light;
-  background-size: 240px 240px;
+  background-size: cover;
   box-shadow: 7px 8px 18px rgba(41, 21, 16, 0.2);
   color: #f2dfbd;
   transform: translateZ(4px);
