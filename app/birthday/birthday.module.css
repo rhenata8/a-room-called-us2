@@ -4,7 +4,8 @@
   display: grid;
   min-height: 100svh;
   place-items: center;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 84px 20px 54px;
   color: #5c3b30;
   background:
