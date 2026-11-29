@@ -37,7 +37,7 @@ export default function LivingRoomExperience() {
 
       <aside className={styles.cameraHint} aria-label="Living room camera controls">
         <span className={styles.cameraHintLabel}>KEYBOARD CONTROLS</span>
-        <span>WASD move · ← / → look · ↑ / ↓ tilt</span>
+        <span>↑ / W forward · ↓ / S back · A / D strafe · ← / → look</span>
         <span>Center the birthday frame and press Enter to open it</span>
       </aside>
 

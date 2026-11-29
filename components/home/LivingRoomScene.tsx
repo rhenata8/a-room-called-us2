@@ -241,7 +241,7 @@ export default function LivingRoomScene() {
     renderer.domElement.tabIndex = 0;
     renderer.domElement.setAttribute(
       "aria-label",
-      "Interactive living room. Use WASD to walk, left and right arrows to look around, up and down arrows to tilt your view, and Enter to open the birthday frame when centered on it."
+      "Interactive living room. Use up and down arrows or W and S to move forward and backward, A and D to strafe, left and right arrows to look around, and Enter to open the birthday frame when centered on it."
     );
 
     mount.appendChild(renderer.domElement);
@@ -251,7 +251,6 @@ export default function LivingRoomScene() {
     ========================================= */
 
     let yaw = 0;
-    let pitch = 0;
     const pressedKeys = new Set<string>();
     const controlKeys = new Set([
       "w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright",
@@ -1728,18 +1727,11 @@ export default function LivingRoomScene() {
         yaw -= turnSpeed;
         cameraChanged = true;
       }
-      if (pressedKeys.has("arrowup")) {
-        pitch = THREE.MathUtils.clamp(pitch + turnSpeed, -1.25, 1.25);
-        cameraChanged = true;
-      }
-      if (pressedKeys.has("arrowdown")) {
-        pitch = THREE.MathUtils.clamp(pitch - turnSpeed, -1.25, 1.25);
-        cameraChanged = true;
-      }
-      camera.rotation.set(pitch, yaw, 0, "YXZ");
+      camera.rotation.set(0, yaw, 0, "YXZ");
 
       const forwardInput =
-        Number(pressedKeys.has("w")) - Number(pressedKeys.has("s"));
+        Number(pressedKeys.has("w") || pressedKeys.has("arrowup")) -
+        Number(pressedKeys.has("s") || pressedKeys.has("arrowdown"));
       const rightInput =
         Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
       if (forwardInput || rightInput) {
@@ -1874,7 +1866,7 @@ export default function LivingRoomScene() {
       ref={mountRef}
       className="living-room-canvas"
       role="group"
-      aria-label="Interactive pink 3D living room. Use WASD to walk, arrow keys to look around, and Enter to open the birthday frame when it is centered."
+      aria-label="Interactive pink 3D living room. Use up and down arrows or W and S to move forward and backward, A and D to strafe, left and right arrows to look around, and Enter to open the birthday frame when it is centered."
       style={{
         position: "absolute",
         inset: 0,
