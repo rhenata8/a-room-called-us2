@@ -136,7 +136,7 @@ function createRugTexture() {
 }
 
 function createBirthdayTexture() {
-  const photoBox = { x: 205, y: 270, width: 490, height: 365 };
+  const photoBox = { x: 62, y: 242, width: 516, height: 424 };
   const texture = createCanvasTexture((ctx, width, height) => {
     ctx.fillStyle = "#fffdf9";
     ctx.fillRect(0, 0, width, height);
@@ -168,8 +168,8 @@ function createBirthdayTexture() {
       });
     };
 
-    drawLetterTiles("HAPPY", 54, 74, 8, 49);
-    drawLetterTiles("BIRTHDAY", 139, 58, 5, 40);
+    drawLetterTiles("HAPPY", 48, 66, 7, 45);
+    drawLetterTiles("BIRTHDAY", 126, 51, 4, 35);
 
     ctx.fillStyle = "#f4a8bb";
     ctx.fillRect(photoBox.x - 9, photoBox.y - 9, photoBox.width + 18, photoBox.height + 18);
@@ -185,19 +185,19 @@ function createBirthdayTexture() {
     ctx.fillText("your photo goes here", width / 2, photoBox.y + photoBox.height / 2);
 
     ctx.fillStyle = "#eea8bb";
-    ctx.font = "italic 148px Georgia";
+    ctx.font = "italic 164px Georgia";
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText("22", 300, 825);
+    ctx.fillText("22", 230, 912);
     ctx.fillStyle = "#9a6870";
-    ctx.font = "600 31px Arial";
+    ctx.font = "600 27px Arial";
     ctx.textAlign = "left";
-    ctx.fillText("A DAY", 475, 745);
-    ctx.fillText("ALL ABOUT YOU", 475, 790);
+    ctx.fillText("A DAY", 365, 792);
+    ctx.fillText("ALL ABOUT YOU", 365, 835);
     ctx.fillStyle = "#ba8991";
-    ctx.font = "italic 24px Georgia";
-    ctx.fillText("made with love", 475, 835);
-  }, 900, 900);
+    ctx.font = "italic 23px Georgia";
+    ctx.fillText("made with love", 365, 880);
+  }, 640, 970);
 
   const photo = new Image();
   photo.onload = () => {
@@ -856,24 +856,24 @@ export default function LivingRoomScene() {
       frame.position.set(x, y, z);
 
       addRoundedBox(
-        frame, 2.8, 2.8, 0.2,
-        0.07, creamMaterial, 0, 0, 0
+        frame, 1.48, 2.12, 0.14,
+        0.06, walnutMaterial, 0, 0, 0
       );
 
       addRoundedBox(
-        frame, 2.62, 2.62, 0.05,
-        0.035, creamMaterial, 0, 0, 0.12
+        frame, 1.32, 1.96, 0.05,
+        0.025, creamMaterial, 0, 0, 0.08
       );
 
       const art = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.48, 2.48),
+        new THREE.PlaneGeometry(1.16, 1.76),
         new THREE.MeshStandardMaterial({
           map: texture,
           roughness: 0.95,
         })
       );
 
-      art.position.z = 0.16;
+      art.position.z = 0.11;
       frame.add(art);
 
       room.add(frame);

@@ -1,7 +1,7 @@
 # Foto untuk frame ulang tahun
 
-Simpan foto pasangan dengan nama file persis `partner-birthday.jpg` di folder ini:
+Frame memakai `partner-birthday.jpg` dari folder ini:
 
 `public/images/partner-birthday.jpg`
 
-Frame living room akan memuat foto itu otomatis dan mempertahankan seluruh foto (tanpa crop), dengan matte yang menyesuaikan rasio fotonya. Jika file belum ada, desain frame tetap tampil dengan placeholder foto.
+Foto sumber terbaru dari GitHub tetap tersimpan utuh sebagai `IMG_9195.JPG`. `partner-birthday.jpg` adalah salinan web yang lebih ringan untuk frame (1800 px, sekitar 325 KB); seluruh foto tetap terlihat tanpa crop. Jika mengganti foto nanti, buat kembali salinan ringan dengan nama `partner-birthday.jpg`.
