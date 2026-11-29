@@ -20,14 +20,8 @@ export default function BirthdayBook() {
             id="birthday-book-pages"
             aria-hidden={!isOpen}
           >
-            <div className={`${styles.page} ${styles.leftPage}`}>
-              <span className={styles.pageRule} aria-hidden="true" />
-              <span className={styles.pageSeal} aria-hidden="true">✦</span>
-            </div>
-            <div className={`${styles.page} ${styles.rightPage}`}>
-              <span className={styles.pageRule} aria-hidden="true" />
-              <span className={styles.pageSeal} aria-hidden="true">✦</span>
-            </div>
+            <div className={`${styles.page} ${styles.leftPage}`} />
+            <div className={`${styles.page} ${styles.rightPage}`} />
           </div>
 
           <div className={styles.pageBlock} aria-hidden="true" />
@@ -42,19 +36,12 @@ export default function BirthdayBook() {
             onClick={() => setIsOpen((current) => !current)}
           >
             <span className={styles.coverFront}>
-              <span className={styles.coverBorder} aria-hidden="true" />
               <span className={styles.titleLockup}>
                 <span className={styles.dear}>Dear</span>
                 <span className={styles.name}>Ahimsa Jenar</span>
               </span>
-              <span className={styles.coverEmblem} aria-hidden="true">
-                <span>✦</span>
-              </span>
             </span>
-            <span className={styles.coverInside} aria-hidden="true">
-              <span className={styles.insideBorder} />
-              <span className={styles.insideEmblem}>✦</span>
-            </span>
+            <span className={styles.coverInside} aria-hidden="true" />
           </button>
         </div>
       </div>
