@@ -111,7 +111,7 @@ export default function BirthdayBook() {
         <p className={styles.musicTitle}>Berhasil <span>— Perunggu</span></p>
         <audio
           className={styles.musicPlayer}
-          src="/audio/berhasil.mp3"
+          src="/sounds/Perunggu%20-%20Berhasil%20%28Official%20Lyric%20Video%29.mp3"
           controls
           autoPlay
           loop
