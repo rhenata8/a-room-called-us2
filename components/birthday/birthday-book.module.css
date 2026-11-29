@@ -316,6 +316,111 @@
   text-align: right;
 }
 
+.memoryPage { background: #fff6df; }
+
+.memoryGallery {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 5% 7%;
+}
+
+.memoryPhotoFrame {
+  width: min(66%, 320px);
+  aspect-ratio: 2.15;
+  overflow: hidden;
+  border: 4px solid #fffaf0;
+  border-radius: 50%;
+  background: #ead8bd;
+  box-shadow: 0 4px 12px rgba(72, 29, 25, 0.2);
+}
+
+.memoryPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memoryMessage {
+  max-width: 92%;
+  margin: 3px 0 0;
+  color: #8a2a2b;
+  font: 600 clamp(12px, 1.7vw, 18px)/1.15 "Parisienne", "Segoe Print", cursive;
+  text-align: center;
+}
+
+.acePage {
+  background-color: #541b1d;
+  background-image: radial-gradient(
+    circle,
+    #f7ead7 0 clamp(3px, 0.55vw, 7px),
+    transparent clamp(3.5px, 0.62vw, 7.8px)
+  );
+  background-position: 12px 14px;
+  background-size: clamp(48px, 8vw, 96px) clamp(48px, 8vw, 96px);
+}
+
+.aceCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 74%;
+  height: 86%;
+  max-width: 360px;
+  border: 2px solid #e9dcc7;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fffdf8, #f4ead9);
+  box-shadow: 0 12px 28px rgba(17, 6, 7, 0.34), inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+  transform: translate(-50%, -50%);
+}
+
+.aceCorner {
+  position: absolute;
+  z-index: 2;
+  top: 6%;
+  left: 7%;
+  display: grid;
+  color: #a52d35;
+  line-height: 0.82;
+  text-align: center;
+}
+
+.aceCorner span:first-child {
+  font: 700 clamp(30px, 4.3vw, 48px)/0.9 Georgia, "Times New Roman", serif;
+}
+
+.aceCorner span:last-child {
+  font: 700 clamp(24px, 3.5vw, 38px)/0.9 Georgia, "Times New Roman", serif;
+}
+
+.aceBottomCorner {
+  top: auto;
+  right: 7%;
+  bottom: 6%;
+  left: auto;
+  transform: rotate(180deg);
+}
+
+.acePhoto {
+  position: absolute;
+  top: 18%;
+  left: 14%;
+  width: 72%;
+  height: 55%;
+  border-radius: 8px;
+  filter: grayscale(1) contrast(1.06);
+  object-fit: cover;
+  object-position: center 48%;
+  box-shadow: 0 5px 14px rgba(24, 13, 12, 0.22);
+}
+
 .noteLines {
   position: absolute;
   inset: 0;
@@ -587,6 +692,11 @@
   .loveList { background-size: 100% 4.5454545%; }
   .loveList li { font-size: 8px; gap: 3px; }
   .loveNumber { flex-basis: 17px; }
+  .memoryGallery { padding: 4% 5%; }
+  .memoryPhotoFrame { width: min(72%, 320px); }
+  .memoryMessage { font-size: clamp(10px, 3.1vw, 14px); }
+  .aceCard { width: 82%; height: 86%; border-radius: 12px; }
+  .acePhoto { top: 19%; left: 13%; width: 74%; height: 55%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

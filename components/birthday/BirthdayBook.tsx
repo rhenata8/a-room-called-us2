@@ -135,7 +135,7 @@ function FourthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void })
   return (
     <BookPage
       className={`${styles.page} ${styles.linedPage} ${styles.loveListPage} ${styles.clickablePage}`}
-      label="Page 4. Click to return to pages 1 and 2."
+      label="Page 4. Click to turn to pages 5 and 6."
       isOpen={isOpen}
       onTurn={onTurn}
     >
@@ -153,6 +153,63 @@ function FourthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void })
   );
 }
 
+function FifthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  const photos = [
+    "/images/1.jpeg",
+    "/images/2.jpeg",
+    "/images/3%20(2).jpeg",
+  ];
+
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.memoryPage} ${styles.clickablePage}`}
+      label="Page 5. Click to return to pages 3 and 4."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <div className={styles.memoryGallery}>
+        {photos.map((src, index) => (
+          <div className={styles.memoryPhotoFrame} key={src}>
+            <Image
+              src={src}
+              alt={`Kenangan bersama, foto ${index + 1}`}
+              width={1280}
+              height={960}
+              className={styles.memoryPhoto}
+            />
+          </div>
+        ))}
+        <p className={styles.memoryMessage}>I hope your day is as amazing as you are.</p>
+      </div>
+    </BookPage>
+  );
+}
+
+function SixthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.acePage} ${styles.clickablePage}`}
+      label="Page 6. Click to return to pages 1 and 2."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <div className={styles.aceCard} aria-label="Ace of hearts keepsake card">
+        <span className={styles.aceCorner} aria-hidden="true"><span>A</span><span>♥</span></span>
+        <Image
+          src="/images/kartu.jpeg"
+          alt="Foto pasangan di dalam kartu As hati"
+          width={1280}
+          height={853}
+          className={styles.acePhoto}
+        />
+        <span className={`${styles.aceCorner} ${styles.aceBottomCorner}`} aria-hidden="true">
+          <span>A</span><span>♥</span>
+        </span>
+      </div>
+    </BookPage>
+  );
+}
+
 export default function BirthdayBook() {
   const [isOpen, setIsOpen] = useState(false);
   const [spreadIndex, setSpreadIndex] = useState(0);
@@ -164,14 +221,14 @@ export default function BirthdayBook() {
 
   const turnPage = (side: "left" | "right") => {
     if (side === "right") {
-      setSpreadIndex((current) => (current === 0 ? 1 : 0));
+      setSpreadIndex((current) => (current + 1) % 3);
       return;
     }
     if (spreadIndex === 0) {
       setIsOpen(false);
       return;
     }
-    setSpreadIndex(0);
+    setSpreadIndex((current) => current - 1);
   };
 
   return (
@@ -193,10 +250,15 @@ export default function BirthdayBook() {
                 <FirstPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <SecondPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
-            ) : (
+            ) : spreadIndex === 1 ? (
               <>
                 <ThirdPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <FourthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
+              </>
+            ) : (
+              <>
+                <FifthPage isOpen={isOpen} onTurn={() => turnPage("left")} />
+                <SixthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
             )}
           </div>
