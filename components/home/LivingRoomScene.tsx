@@ -136,7 +136,7 @@ function createRugTexture() {
 }
 
 function createBirthdayTexture() {
-  const designScale = 2;
+  const designScale = 3;
   const photoBox = { x: 62, y: 242, width: 516, height: 424 };
   const texture = createCanvasTexture((ctx) => {
     ctx.scale(designScale, designScale);
@@ -857,10 +857,10 @@ export default function LivingRoomScene() {
       const photoAreaWidth = (516 / 640) * 1.16;
       const photoAreaHeight = (424 / 970) * 1.76;
       const photoCenterY = ((970 / 2 - (242 + 424 / 2)) / 970) * 1.76;
-      const photoMaterial = new THREE.MeshStandardMaterial({
+      const photoMaterial = new THREE.MeshBasicMaterial({
         color: "#ffffff",
-        roughness: 0.95,
         side: THREE.DoubleSide,
+        toneMapped: false,
       });
       const partnerPhoto = new THREE.Mesh(
         new THREE.PlaneGeometry(photoAreaWidth, photoAreaHeight),
@@ -871,7 +871,7 @@ export default function LivingRoomScene() {
       frame.add(partnerPhoto);
 
       new THREE.TextureLoader().load(
-        "/images/partner-birthday.jpg",
+        "/images/IMG_9195.JPG?v=20261130-hd",
         (photoTexture) => {
           if (disposed) {
             photoTexture.dispose();
@@ -879,10 +879,9 @@ export default function LivingRoomScene() {
           }
 
           photoTexture.colorSpace = THREE.SRGBColorSpace;
-          photoTexture.anisotropy = Math.min(
-            8,
-            renderer.capabilities.getMaxAnisotropy()
-          );
+          photoTexture.magFilter = THREE.LinearFilter;
+          photoTexture.minFilter = THREE.LinearMipmapLinearFilter;
+          photoTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
           const image = photoTexture.image as HTMLImageElement;
           const scale = Math.min(
