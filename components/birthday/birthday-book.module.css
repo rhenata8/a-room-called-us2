@@ -228,17 +228,17 @@
 .childhoodCaption {
   position: absolute;
   z-index: 2;
-  top: 76%;
+  top: 80%;
   left: 50%;
   display: grid;
-  width: 88%;
-  max-width: 90%;
-  min-height: clamp(76px, 16%, 112px);
+  width: 92%;
+  max-width: 96%;
+  min-height: clamp(96px, 18%, 128px);
   justify-items: center;
   gap: 6px;
   box-sizing: border-box;
   margin: 0;
-  padding: 16px clamp(18px, 3vw, 30px);
+  padding: 20px clamp(12px, 2.5vw, 30px);
   border-radius: 50%;
   background: #6f201f;
   color: #f8e9d3;
@@ -247,7 +247,10 @@
 }
 
 .childhoodName {
-  font: 700 clamp(10px, 1.45vw, 15px)/1.15 Georgia, "Times New Roman", serif;
+  display: grid;
+  gap: 2px;
+  font: 700 clamp(9px, 1.35vw, 15px)/1.15 Georgia, "Times New Roman", serif;
+  white-space: nowrap;
 }
 
 .childhoodCaption time {

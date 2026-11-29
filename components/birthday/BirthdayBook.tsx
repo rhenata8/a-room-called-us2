@@ -119,7 +119,10 @@ function ThirdPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
             </span>
           </div>
           <figcaption className={styles.childhoodCaption}>
-            <span className={styles.childhoodName}>Ahimsa Jenar Bramsaifstyo Kusuma</span>
+            <span className={styles.childhoodName}>
+              <span>Ahimsa Jenar</span>
+              <span>Bramsaifstyo Kusuma</span>
+            </span>
             <time dateTime="2004-12-03">03-12-2004</time>
           </figcaption>
         </figure>
