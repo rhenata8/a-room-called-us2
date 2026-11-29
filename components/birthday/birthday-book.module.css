@@ -61,11 +61,9 @@
 .musicPlayer {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 42px;
   border: 0;
-  border-radius: 10px;
-  background: #2d1716;
-  box-shadow: 0 8px 24px rgba(71, 39, 31, 0.18);
+  border-radius: 8px;
 }
 
 .book {
