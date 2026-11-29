@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 /* =========================================
    TEXTURE GENERATORS
@@ -226,7 +226,7 @@ export default function LivingRoomScene() {
       100
     );
 
-    camera.position.set(0, 2.8, 5.7);
+    camera.position.set(0, 1.65, 5.5);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -253,35 +253,64 @@ export default function LivingRoomScene() {
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
+    renderer.domElement.tabIndex = 0;
+    renderer.domElement.setAttribute(
+      "aria-label",
+      "Interactive living room. Click or press Enter to explore; use WASD or arrow keys to move and the mouse to look around. Press Escape to exit."
+    );
 
     mount.appendChild(renderer.domElement);
 
     /* =========================================
-       FRONT-BOUNDED ORBIT CAMERA
+       FIRST-PERSON WALK CONTROLS
     ========================================= */
 
-    const controls = new OrbitControls(
+    const controls = new PointerLockControls(
       camera,
       renderer.domElement
     );
 
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
+    controls.pointerSpeed = 0.8;
+    let controlsChanged = false;
+    controls.addEventListener("change", () => {
+      controlsChanged = true;
+    });
+    controls.addEventListener("lock", () => {
+      renderer.domElement.classList.add("is-pointer-locked");
+    });
+    controls.addEventListener("unlock", () => {
+      renderer.domElement.classList.remove("is-pointer-locked");
+    });
 
-    controls.enablePan = false;
-    controls.enableRotate = true;
-    controls.enableZoom = true;
-    // Keep the camera inside the front viewing arc and above furniture level.
-    controls.minAzimuthAngle = -Math.PI / 5;
-    controls.maxAzimuthAngle = Math.PI / 5;
-    controls.minPolarAngle = 1.05;
-    controls.maxPolarAngle = 1.36;
+    const pressedKeys = new Set<string>();
+    const movementKeys = new Set([
+      "w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright",
+    ]);
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase();
+      if (!controls.isLocked || !movementKeys.has(key)) return;
+      event.preventDefault();
+      pressedKeys.add(key);
+    };
+    const onKeyUp = (event: KeyboardEvent) => {
+      pressedKeys.delete(event.key.toLowerCase());
+    };
+    const onBlur = () => pressedKeys.clear();
+    const onCanvasClick = () => {
+      if (!controls.isLocked) controls.lock();
+    };
+    const onCanvasKeyDown = (event: KeyboardEvent) => {
+      if (!controls.isLocked && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        controls.lock();
+      }
+    };
 
-    controls.minDistance = 5.6;
-    controls.maxDistance = 6.4;
-
-    controls.target.set(0, 1.9, 0);
-    controls.update();
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    window.addEventListener("blur", onBlur);
+    renderer.domElement.addEventListener("click", onCanvasClick);
+    renderer.domElement.addEventListener("keydown", onCanvasKeyDown);
 
     /* =========================================
        LIGHTS
@@ -1662,16 +1691,10 @@ export default function LivingRoomScene() {
 
       if (width < 640) {
         camera.fov = 58;
-        controls.minDistance = 5.8;
-        controls.maxDistance = 6.4;
       } else if (width < 960) {
         camera.fov = 52;
-        controls.minDistance = 5.8;
-        controls.maxDistance = 6.4;
       } else {
         camera.fov = 48;
-        controls.minDistance = 5.6;
-        controls.maxDistance = 6.4;
       }
 
       camera.updateProjectionMatrix();
@@ -1709,7 +1732,27 @@ export default function LivingRoomScene() {
       previousTime = timestamp;
       elapsed += delta;
 
-      const cameraChanged = controls.update();
+      let cameraChanged = controlsChanged;
+      controlsChanged = false;
+      if (controls.isLocked && pressedKeys.size > 0) {
+        const forwardInput =
+          Number(pressedKeys.has("w") || pressedKeys.has("arrowup")) -
+          Number(pressedKeys.has("s") || pressedKeys.has("arrowdown"));
+        const rightInput =
+          Number(pressedKeys.has("d") || pressedKeys.has("arrowright")) -
+          Number(pressedKeys.has("a") || pressedKeys.has("arrowleft"));
+        const inputLength = Math.hypot(forwardInput, rightInput) || 1;
+        const distance = 3.2 * delta / inputLength;
+
+        if (forwardInput) controls.moveForward(forwardInput * distance);
+        if (rightInput) controls.moveRight(rightInput * distance);
+
+        const wallLimit = 6.35;
+        camera.position.x = THREE.MathUtils.clamp(camera.position.x, -wallLimit, wallLimit);
+        camera.position.z = THREE.MathUtils.clamp(camera.position.z, -wallLimit, wallLimit);
+        camera.position.y = 1.65;
+        cameraChanged = true;
+      }
 
       /* =========================================
          AMBIENT ANIMATIONS
@@ -1728,7 +1771,7 @@ export default function LivingRoomScene() {
           1.15 + Math.sin(elapsed * 2.1) * 0.05;
       }
 
-      // Preserve full-rate camera movement; ambient animation only needs 30 FPS.
+      // Preserve full-rate walking and mouse look; ambient animation only needs 30 FPS.
       if (
         cameraChanged ||
         timestamp - lastRenderTime >= idleRenderInterval
@@ -1751,6 +1794,11 @@ export default function LivingRoomScene() {
 
       resizeObserver.disconnect();
       controls.dispose();
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
+      renderer.domElement.removeEventListener("click", onCanvasClick);
+      renderer.domElement.removeEventListener("keydown", onCanvasKeyDown);
 
       const geometries = new Set<THREE.BufferGeometry>();
       const materials = new Set<THREE.Material>();
@@ -1820,7 +1868,7 @@ export default function LivingRoomScene() {
       ref={mountRef}
       className="living-room-canvas"
       role="img"
-      aria-label="A bright pink 3D living room viewed from the front, with a limited camera orbit."
+      aria-label="Interactive pink 3D living room. Click to enter, move with WASD or arrow keys, look with the mouse, and press Escape to exit."
       style={{
         position: "absolute",
         inset: 0,
