@@ -106,6 +106,20 @@ export default function BirthdayBook() {
           </button>
         </div>
       </div>
+
+      {isOpen && (
+        <div className={styles.music}>
+          <p className={styles.musicTitle}>Berhasil <span>— Perunggu</span></p>
+          <iframe
+            className={styles.musicPlayer}
+            src="https://www.youtube-nocookie.com/embed/9FL5BfV3zVk?autoplay=1&playsinline=1&rel=0"
+            title="Perunggu - Berhasil (Official Lyric Video)"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      )}
     </section>
   );
 }

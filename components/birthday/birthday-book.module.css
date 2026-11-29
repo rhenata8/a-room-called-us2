@@ -39,6 +39,35 @@
   perspective-origin: 50% 48%;
 }
 
+.music {
+  display: grid;
+  width: min(92vw, 360px);
+  gap: 8px;
+  justify-items: center;
+}
+
+.musicTitle {
+  margin: 0;
+  color: #815d4b;
+  font: 600 12px/1.3 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.musicTitle span {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.musicPlayer {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: #2d1716;
+  box-shadow: 0 8px 24px rgba(71, 39, 31, 0.18);
+}
+
 .book {
   position: relative;
   width: 100%;
