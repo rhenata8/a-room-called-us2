@@ -1,25 +1,69 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import styles from "./birthday-book.module.css";
 
-function FirstPage() {
+function BookPage({
+  className,
+  label,
+  isOpen,
+  onTurn,
+  children,
+}: {
+  className: string;
+  label: string;
+  isOpen: boolean;
+  onTurn: () => void;
+  children: ReactNode;
+}) {
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onTurn();
+    }
+  };
+
   return (
-    <div className={`${styles.page} ${styles.leftPage}`}>
+    <div
+      className={className}
+      role="button"
+      tabIndex={isOpen ? 0 : -1}
+      aria-label={label}
+      onClick={onTurn}
+      onKeyDown={handleKeyDown}
+    >
+      {children}
+    </div>
+  );
+}
+
+function FirstPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.leftPage} ${styles.clickablePage}`}
+      label="Page 1. Click to close the book."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
       <div className={styles.noteLines} aria-label="I have something for you">
         <span>(1) i</span>
         <span>(2) have</span>
         <span>(3) something</span>
         <span>(4) for you!</span>
       </div>
-    </div>
+    </BookPage>
   );
 }
 
-function SecondPage() {
+function SecondPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   return (
-    <div className={`${styles.page} ${styles.rightPage}`}>
+    <BookPage
+      className={`${styles.page} ${styles.rightPage} ${styles.clickablePage}`}
+      label="Page 2. Click to turn to pages 3 and 4."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
       <div className={styles.calendar} aria-label="Calendar with the birthday on the 3rd">
         <div className={styles.calendarCell}><span>1</span></div>
         <div className={styles.calendarCell}><span>2</span></div>
@@ -48,13 +92,18 @@ function SecondPage() {
         <div className={styles.calendarCell}><span>8</span></div>
         <div className={styles.calendarCell}><span>9</span></div>
       </div>
-    </div>
+    </BookPage>
   );
 }
 
-function ThirdPage() {
+function ThirdPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   return (
-    <div className={`${styles.page} ${styles.childhoodPage}`}>
+    <BookPage
+      className={`${styles.page} ${styles.childhoodPage} ${styles.clickablePage}`}
+      label="Page 3. Click to return to pages 1 and 2."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
       <div className={styles.childhoodLayout}>
         <figure className={styles.childhoodFigure}>
           <div className={styles.childhoodPhotoFrame}>
@@ -75,25 +124,29 @@ function ThirdPage() {
           </figcaption>
         </figure>
       </div>
-    </div>
+    </BookPage>
   );
 }
 
-function FourthPage() {
+function FourthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   return (
-    <div className={`${styles.page} ${styles.linedPage} ${styles.loveListPage}`}>
+    <BookPage
+      className={`${styles.page} ${styles.linedPage} ${styles.loveListPage} ${styles.clickablePage}`}
+      label="Page 4. Click to return to pages 1 and 2."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
       <div className={styles.loveListContent}>
         <h2 className={styles.loveHeading}>22 Things I Love About You</h2>
         <ol className={styles.loveList} aria-label="22 spaces for reasons I love you">
           {Array.from({ length: 22 }, (_, index) => index + 1).map((number) => (
             <li key={number}>
               <span className={styles.loveNumber}>{String(number).padStart(2, "0")}.</span>
-              <span className={styles.loveBlank} aria-hidden="true" />
             </li>
           ))}
         </ol>
       </div>
-    </div>
+    </BookPage>
   );
 }
 
@@ -106,11 +159,23 @@ export default function BirthdayBook() {
     setIsOpen((current) => !current);
   };
 
+  const turnPage = (side: "left" | "right") => {
+    if (side === "right") {
+      setSpreadIndex((current) => (current === 0 ? 1 : 0));
+      return;
+    }
+    if (spreadIndex === 0) {
+      setIsOpen(false);
+      return;
+    }
+    setSpreadIndex(0);
+  };
+
   return (
     <section className={styles.experience} aria-label="Birthday keepsake book">
       <h1 className={styles.visuallyHidden}>With all my Love</h1>
       <p className={styles.instruction}>
-        {isOpen ? "The book is open" : "Click the cover to open"}
+        {isOpen ? "Click a page to turn it" : "Click the cover to open"}
       </p>
 
       <div className={styles.stage}>
@@ -122,13 +187,13 @@ export default function BirthdayBook() {
           >
             {spreadIndex === 0 ? (
               <>
-                <FirstPage />
-                <SecondPage />
+                <FirstPage isOpen={isOpen} onTurn={() => turnPage("left")} />
+                <SecondPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
             ) : (
               <>
-                <ThirdPage />
-                <FourthPage />
+                <ThirdPage isOpen={isOpen} onTurn={() => turnPage("left")} />
+                <FourthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
             )}
           </div>
@@ -178,30 +243,6 @@ export default function BirthdayBook() {
           </button>
         </div>
       </div>
-
-      {isOpen && (
-        <div className={styles.pageNavigation} aria-label="Book page navigation">
-          <button
-            type="button"
-            className={styles.pageNavButton}
-            disabled={spreadIndex === 0}
-            onClick={() => setSpreadIndex(0)}
-          >
-            Previous spread
-          </button>
-          <span className={styles.pageIndicator} aria-live="polite">
-            Pages {spreadIndex === 0 ? "1–2" : "3–4"} of 4
-          </span>
-          <button
-            type="button"
-            className={styles.pageNavButton}
-            disabled={spreadIndex === 1}
-            onClick={() => setSpreadIndex(1)}
-          >
-            Next spread
-          </button>
-        </div>
-      )}
 
       <div className={styles.music}>
         <p className={styles.musicTitle}>Berhasil <span>— Perunggu</span></p>
