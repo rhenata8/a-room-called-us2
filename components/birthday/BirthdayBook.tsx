@@ -63,7 +63,6 @@ export default function BirthdayBook() {
             </div>
           </div>
 
-          <div className={styles.pageBlock} aria-hidden="true" />
           <div className={styles.spine} aria-hidden="true" />
 
           <button

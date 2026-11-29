@@ -181,18 +181,6 @@
   font-size: clamp(7px, 1vw, 11px);
 }
 
-.pageBlock {
-  position: absolute;
-  top: 1.2%;
-  right: 0.5%;
-  bottom: 1.2%;
-  left: 50%;
-  background:
-    repeating-linear-gradient(0deg, rgba(115, 57, 42, 0.15) 0 1px, transparent 1px 4px),
-    linear-gradient(90deg, #d8c6a9, #fff6e6 14%, #f1e2c9 100%);
-  box-shadow: 7px 5px 12px rgba(47, 26, 20, 0.22);
-}
-
 .spine {
   position: absolute;
   z-index: 2;
@@ -357,10 +345,8 @@
 }
 
 .coverInside {
-  background:
-    repeating-linear-gradient(0deg, transparent 0 27px, rgba(157, 52, 53, 0.24) 27px 28px),
-    #f4e6d0;
-  color: #9c3438;
+  background: transparent;
+  color: inherit;
   transform: rotateY(180deg) translateZ(4px);
 }
 
