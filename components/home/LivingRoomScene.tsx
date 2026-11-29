@@ -194,17 +194,18 @@ function createBirthdayTexture() {
     ctx.lineJoin = "round";
     ctx.lineWidth = 5;
     ctx.strokeStyle = "#8d3d55";
-    ctx.strokeText("22", 230, 912);
+    ctx.strokeText("22", 230, 870);
     ctx.fillStyle = "#b83f62";
-    ctx.fillText("22", 230, 912);
-    ctx.fillStyle = "#9a6870";
-    ctx.font = "600 27px Arial";
+    ctx.fillText("22", 230, 870);
+    ctx.fillStyle = "#49343b";
+    ctx.font = "700 27px Georgia";
     ctx.textAlign = "left";
-    ctx.fillText("A DAY", 365, 792);
-    ctx.fillText("ALL ABOUT YOU", 365, 835);
-    ctx.fillStyle = "#ba8991";
-    ctx.font = "italic 23px Georgia";
-    ctx.fillText("made with love", 365, 880);
+    ctx.fillText("A DAY", 365, 786);
+    ctx.font = "700 23px Georgia";
+    ctx.fillText("ALL ABOUT YOU", 365, 828);
+    ctx.fillStyle = "#76505b";
+    ctx.font = "italic 22px Georgia";
+    ctx.fillText("made with love", 365, 870);
   }, 640 * designScale, 970 * designScale);
 
   return texture;
