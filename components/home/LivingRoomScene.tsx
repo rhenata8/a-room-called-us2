@@ -136,8 +136,12 @@ function createRugTexture() {
 }
 
 function createBirthdayTexture() {
+  const designScale = 2;
   const photoBox = { x: 62, y: 242, width: 516, height: 424 };
-  const texture = createCanvasTexture((ctx, width, height) => {
+  const texture = createCanvasTexture((ctx) => {
+    ctx.scale(designScale, designScale);
+    const width = 640;
+    const height = 970;
     ctx.fillStyle = "#fffdf9";
     ctx.fillRect(0, 0, width, height);
     ctx.strokeStyle = "#eadfd5";
@@ -197,33 +201,7 @@ function createBirthdayTexture() {
     ctx.fillStyle = "#ba8991";
     ctx.font = "italic 23px Georgia";
     ctx.fillText("made with love", 365, 880);
-  }, 640, 970);
-
-  const photo = new Image();
-  photo.onload = () => {
-    const canvas = texture.image as HTMLCanvasElement;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const scale = Math.min(
-      photoBox.width / photo.naturalWidth,
-      photoBox.height / photo.naturalHeight
-    );
-    const renderWidth = photo.naturalWidth * scale;
-    const renderHeight = photo.naturalHeight * scale;
-    ctx.drawImage(
-      photo,
-      photoBox.x + (photoBox.width - renderWidth) / 2,
-      photoBox.y + (photoBox.height - renderHeight) / 2,
-      renderWidth,
-      renderHeight
-    );
-    ctx.strokeStyle = "#fffdf9";
-    ctx.lineWidth = 8;
-    ctx.strokeRect(photoBox.x + 4, photoBox.y + 4, photoBox.width - 8, photoBox.height - 8);
-    texture.needsUpdate = true;
-  };
-  photo.src = "/images/partner-birthday.jpg";
+  }, 640 * designScale, 970 * designScale);
 
   return texture;
 }
@@ -875,6 +853,54 @@ export default function LivingRoomScene() {
 
       art.position.z = 0.11;
       frame.add(art);
+
+      const photoAreaWidth = (516 / 640) * 1.16;
+      const photoAreaHeight = (424 / 970) * 1.76;
+      const photoCenterY = ((970 / 2 - (242 + 424 / 2)) / 970) * 1.76;
+      const photoMaterial = new THREE.MeshStandardMaterial({
+        color: "#ffffff",
+        roughness: 0.95,
+        side: THREE.DoubleSide,
+      });
+      const partnerPhoto = new THREE.Mesh(
+        new THREE.PlaneGeometry(photoAreaWidth, photoAreaHeight),
+        photoMaterial
+      );
+      partnerPhoto.position.set(0, photoCenterY, 0.115);
+      partnerPhoto.visible = false;
+      frame.add(partnerPhoto);
+
+      new THREE.TextureLoader().load(
+        "/images/partner-birthday.jpg",
+        (photoTexture) => {
+          if (disposed) {
+            photoTexture.dispose();
+            return;
+          }
+
+          photoTexture.colorSpace = THREE.SRGBColorSpace;
+          photoTexture.anisotropy = Math.min(
+            8,
+            renderer.capabilities.getMaxAnisotropy()
+          );
+
+          const image = photoTexture.image as HTMLImageElement;
+          const scale = Math.min(
+            photoAreaWidth / image.naturalWidth,
+            photoAreaHeight / image.naturalHeight
+          );
+          const imageWidth = image.naturalWidth * scale;
+          const imageHeight = image.naturalHeight * scale;
+
+          partnerPhoto.geometry.dispose();
+          partnerPhoto.geometry = new THREE.PlaneGeometry(imageWidth, imageHeight);
+          photoMaterial.map = photoTexture;
+          photoMaterial.needsUpdate = true;
+          partnerPhoto.visible = true;
+        },
+        undefined,
+        () => undefined
+      );
 
       room.add(frame);
       return frame;
