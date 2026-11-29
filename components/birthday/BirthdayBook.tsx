@@ -21,8 +21,46 @@ export default function BirthdayBook() {
             id="birthday-book-pages"
             aria-hidden={!isOpen}
           >
-            <div className={`${styles.page} ${styles.leftPage}`} />
-            <div className={`${styles.page} ${styles.rightPage}`} />
+            <div className={`${styles.page} ${styles.leftPage}`}>
+              <div className={styles.noteLines} aria-label="I have something for you">
+                <span>(1) i</span>
+                <span>(2) have</span>
+                <span>(3) something</span>
+                <span>(4) for you!</span>
+              </div>
+              <span className={`${styles.pageArrow} ${styles.leftArrow}`} aria-hidden="true">↶</span>
+            </div>
+            <div className={`${styles.page} ${styles.rightPage}`}>
+              <div className={styles.calendar} aria-label="Calendar with the birthday on the 3rd">
+                <div className={styles.calendarCell}><span>1</span></div>
+                <div className={styles.calendarCell}><span>2</span></div>
+                <div className={`${styles.calendarCell} ${styles.birthdayCell}`}>
+                  <span className={styles.birthdayDate}>3</span>
+                  <svg className={styles.cake} viewBox="0 0 180 130" role="img" aria-label="Birthday cake with a candle">
+                    <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3">
+                      <path d="M77 25c-2-11 2-17 5-22 4 6 7 12 4 22" />
+                      <path d="M49 43c0-9 15-15 39-15s39 6 39 15-17 13-39 13-39-4-39-13Z" />
+                      <path d="M50 44v21c0 9 17 14 38 14s38-5 38-14V44" />
+                      <path d="M50 48c8 8 15-7 23 0s15 7 23 0 15 7 23 0 7 2 7 2" />
+                      <path d="M35 82c0-8 24-14 53-14s53 6 53 14v19c0 10-24 17-53 17s-53-7-53-17V82Z" />
+                      <path d="M35 85c11 10 20-9 31 0s20 10 31 0 20 10 31 0 13 2 13 2" />
+                      <path d="M28 102c-14 4-17 13-9 17 20 10 119 9 141-1 9-4 4-14-9-17" />
+                      <path d="M76 6c-3 5-3 9 0 12m14-12c3 5 3 9 0 12" />
+                    </g>
+                    <path d="M84 3c-5 6 5 8 0 14" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+                  </svg>
+                  <span className={styles.birthdayMessage}>It’s her<br />birthday!</span>
+                  <span className={styles.heart} aria-hidden="true">♥</span>
+                </div>
+                <div className={styles.calendarCell}><span>4</span></div>
+                <div className={styles.calendarCell}><span>5</span></div>
+                <div className={styles.calendarCell}><span>6</span></div>
+                <div className={styles.calendarCell}><span>7</span></div>
+                <div className={styles.calendarCell}><span>8</span></div>
+                <div className={styles.calendarCell}><span>9</span></div>
+              </div>
+              <span className={`${styles.pageArrow} ${styles.rightArrow}`} aria-hidden="true">↷</span>
+            </div>
           </div>
 
           <div className={styles.pageBlock} aria-hidden="true" />
