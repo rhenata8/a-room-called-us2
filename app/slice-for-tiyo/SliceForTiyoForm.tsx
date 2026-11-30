@@ -140,7 +140,6 @@ export default function SliceForTiyoForm() {
               className={styles.photoCutout}
               priority
             />
-            <span className={styles.pageNumber} aria-hidden="true">02</span>
           </figure>
         </article>
       </div>
