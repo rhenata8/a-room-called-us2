@@ -248,7 +248,7 @@ function EighthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void })
   return (
     <BookPage
       className={`${styles.page} ${styles.eighthPage} ${styles.clickablePage}`}
-      label="Page 8. Click to turn to guest messages."
+      label="Page 8. Click to turn to pages 9 and 10."
       isOpen={isOpen}
       onTurn={onTurn}
     >
@@ -275,6 +275,67 @@ function EighthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void })
         <path className={styles.heartWindowEdge} d="M200 315C172 291 62 215 62 137c0-48 34-79 76-79 28 0 49 14 62 39 13-25 34-39 62-39 42 0 76 31 76 79 0 78-110 154-138 178Z" />
         <path className={styles.laceHeartMark} d="M200 78c-10-12-25-3-18 9l18 18 18-18c7-12-8-21-18-9Z" />
       </svg>
+    </BookPage>
+  );
+}
+
+function NinthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  const photos = [
+    { src: "/images/9%20(1).jpeg", alt: "Kenangan pasangan di dalam ruang merah" },
+    { src: "/images/9%20(2).jpeg", alt: "Momen kejutan lamaran" },
+  ];
+
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.ninthPage} ${styles.clickablePage}`}
+      label="Page 9. Click to return to pages 7 and 8."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <div className={styles.ninthLayout}>
+        {photos.map((photo) => (
+          <div className={styles.ninthPhotoFrame} key={photo.src}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={853}
+              height={1280}
+              className={styles.ninthPhoto}
+              sizes="(max-width: 640px) 42vw, 380px"
+            />
+          </div>
+        ))}
+        <p className={styles.ninthMessage}>
+          May you never doubt your worth, your light, or how deeply you are loved.
+        </p>
+      </div>
+    </BookPage>
+  );
+}
+
+function TenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.tenthPage} ${styles.clickablePage}`}
+      label="Page 10. Click to turn to guest messages."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <div className={styles.tenthLayout}>
+        <div className={styles.tenthHeadings} aria-hidden="true">
+          <span>Happiest</span>
+          <span>Birthday</span>
+        </div>
+        <div className={styles.ageTwentyTwo} aria-label="Tyo turns 22">
+          <span>2</span>
+          <span>2</span>
+        </div>
+        <div className={styles.tenthFootnote}>
+          <span>Happy Birthday my dear</span>
+          <span>Happy Birthday my dear</span>
+          <span>Happy Birthday my dear</span>
+        </div>
+      </div>
     </BookPage>
   );
 }
@@ -312,7 +373,7 @@ export default function BirthdayBook() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const { messages } = useGuestMessages();
   const guestMessages = messages;
-  const totalSpreads = 4 + Math.ceil(guestMessages.length / 2);
+  const totalSpreads = 5 + Math.ceil(guestMessages.length / 2);
 
   const closeOrOpenBook = () => {
     if (isOpen) setSpreadIndex(0);
@@ -365,25 +426,30 @@ export default function BirthdayBook() {
                 <SeventhPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <EighthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
+            ) : spreadIndex === 4 ? (
+              <>
+                <NinthPage isOpen={isOpen} onTurn={() => turnPage("left")} />
+                <TenthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
+              </>
             ) : (
               <>
-                {guestMessages[(spreadIndex - 4) * 2] ? (
+                {guestMessages[(spreadIndex - 5) * 2] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("left")}
-                    message={guestMessages[(spreadIndex - 4) * 2].content}
-                    pageNumber={(spreadIndex - 4) * 2 + 9}
+                    message={guestMessages[(spreadIndex - 5) * 2].content}
+                    pageNumber={(spreadIndex - 5) * 2 + 11}
                     side="left"
                   />
                 ) : (
                   <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
                 )}
-                {guestMessages[(spreadIndex - 4) * 2 + 1] ? (
+                {guestMessages[(spreadIndex - 5) * 2 + 1] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("right")}
-                    message={guestMessages[(spreadIndex - 4) * 2 + 1].content}
-                    pageNumber={(spreadIndex - 4) * 2 + 10}
+                    message={guestMessages[(spreadIndex - 5) * 2 + 1].content}
+                    pageNumber={(spreadIndex - 5) * 2 + 12}
                     side="right"
                   />
                 ) : (
