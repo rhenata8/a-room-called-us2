@@ -1058,6 +1058,224 @@
   font: 600 clamp(20px, 3.2vw, 34px)/1.05 "Parisienne", Georgia, serif;
 }
 
+.thirteenthPage {
+  color: #fff0dc;
+  background: #6f1b2a;
+}
+
+.thirteenthLayout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+  box-sizing: border-box;
+  padding: 5.5% 6.5%;
+}
+
+.thirteenthRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 1.2vw, 13px);
+  min-height: 0;
+}
+
+.thirteenthPhotoFrame {
+  box-sizing: border-box;
+  height: 88%;
+  min-height: 0;
+  padding: clamp(2px, 0.45vw, 5px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 244, 226, 0.94);
+  background: #f5ead7;
+  box-shadow: 0 4px 11px rgba(24, 4, 8, 0.35), 0 0 0 2px rgba(245, 234, 215, 0.1);
+  transform: rotate(-1deg);
+}
+
+.thirteenthRow:nth-child(2) .thirteenthPhotoFrame {
+  transform: rotate(1deg);
+}
+
+.thirteenthRow:nth-child(3) .thirteenthPhotoFrame {
+  transform: rotate(-0.5deg);
+}
+
+.thirteenthPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.thirteenthWord {
+  margin: 0;
+  color: #fff1df;
+  font: italic 600 clamp(14px, 2.7vw, 25px)/1.05 "Parisienne", Georgia, serif;
+  text-align: center;
+  text-shadow: 0 2px 7px rgba(25, 3, 7, 0.42);
+}
+
+.fourteenthPage {
+  background: #f7efdf;
+}
+
+.fourteenthLayout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 6%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 32px, rgba(122, 82, 61, 0.075) 32px 34px, transparent 34px 44px),
+    #f7efdf;
+}
+
+.letterEnvelope {
+  position: relative;
+  z-index: 0;
+  width: 84%;
+  height: 74%;
+  max-height: 430px;
+  min-height: 0;
+  perspective: 900px;
+}
+
+.letterEnvelopeOpen {
+  z-index: 4;
+}
+
+.envelopeBack {
+  position: absolute;
+  inset: 7% 0 0;
+  border: 1px solid rgba(72, 16, 27, 0.38);
+  border-radius: 4px;
+  background: linear-gradient(145deg, #741b2b, #8d2638 58%, #641523);
+  box-shadow: 0 8px 18px rgba(58, 25, 18, 0.24);
+}
+
+.envelopeBack::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46%;
+  background: linear-gradient(160deg, #8e293a, #681725);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+
+.letterPaper {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 10%;
+  display: flex;
+  width: 80%;
+  height: 86%;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 7% 8%;
+  border: 1px solid rgba(135, 87, 66, 0.3);
+  border-radius: 2px;
+  color: #4d3430;
+  background: repeating-linear-gradient(to bottom, #fff8eb 0 23px, rgba(147, 58, 61, 0.14) 24px 25px);
+  box-shadow: 0 3px 12px rgba(49, 20, 17, 0.16);
+  text-align: left;
+  cursor: pointer;
+  transform: translateY(45%);
+  transition: transform 650ms cubic-bezier(0.2, 0.72, 0.22, 1), width 650ms ease, left 650ms ease, height 650ms ease, box-shadow 650ms ease;
+}
+
+.letterPaper:focus-visible {
+  outline: 2px solid #711a2a;
+  outline-offset: 3px;
+}
+
+.letterPaperOpen {
+  z-index: 5;
+  left: 6%;
+  width: 88%;
+  height: 92%;
+  padding: 7% 8%;
+  box-shadow: 0 12px 28px rgba(49, 20, 17, 0.27);
+  transform: translateY(-7%) rotate(-0.5deg);
+}
+
+.letterEyebrow {
+  color: #822536;
+  font: 600 clamp(13px, 1.8vw, 19px)/1.05 "Parisienne", Georgia, serif;
+}
+
+.letterOpenHint {
+  margin-top: 0.45em;
+  color: #6d4c41;
+  font: 600 clamp(7px, 1vw, 10px)/1.2 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.letterBody {
+  display: grid;
+  gap: clamp(4px, 0.8vw, 8px);
+  width: 100%;
+  margin-top: 7%;
+  color: #47322e;
+  font: 500 clamp(10px, 1.45vw, 15px)/1.35 Georgia, "Times New Roman", serif;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: opacity 250ms ease 170ms, transform 250ms ease 170ms, visibility 0ms linear 420ms;
+}
+
+.letterBody p {
+  margin: 0;
+}
+
+.letterPaperOpen .letterBody {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 230ms, 230ms, 0ms;
+}
+
+.letterGreeting,
+.letterSignoff {
+  color: #7f2535;
+  font-style: italic;
+}
+
+.envelopePocket {
+  position: absolute;
+  z-index: 3;
+  inset: 7% 0 0;
+  border-radius: 4px;
+  background:
+    linear-gradient(32deg, transparent 49.4%, rgba(255, 236, 217, 0.16) 49.8%, transparent 50.2%),
+    linear-gradient(-32deg, transparent 49.4%, rgba(255, 236, 217, 0.16) 49.8%, transparent 50.2%),
+    linear-gradient(145deg, #922a3b, #7b1d2d 64%, #641523);
+  clip-path: polygon(0 34%, 50% 68%, 100% 34%, 100% 100%, 0 100%);
+}
+
+.envelopeSeal {
+  position: absolute;
+  z-index: 4;
+  bottom: 17%;
+  left: 50%;
+  display: grid;
+  width: clamp(22px, 4vw, 38px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(118, 28, 42, 0.3);
+  border-radius: 50%;
+  color: #8a2435;
+  background: #f5e5cb;
+  box-shadow: 0 2px 5px rgba(40, 10, 14, 0.28);
+  font: 700 clamp(12px, 2vw, 18px)/1 Georgia, serif;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
 @media (max-width: 640px) {
   .experience { gap: 20px; }
   .stage { width: 96vw; }
@@ -1094,12 +1312,29 @@
   .twelfthHouse { width: 86%; max-height: 80%; }
   .twelfthQuote { top: 27%; width: 84%; font-size: clamp(9px, 2.25vw, 12px); }
   .twelfthQuote strong { font-size: clamp(17px, 4.2vw, 23px); }
+  .thirteenthLayout { gap: 5px; padding: 5% 5.5%; }
+  .thirteenthRow { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5px; }
+  .thirteenthPhotoFrame { height: 86%; padding: 2px; border-width: 1px; }
+  .thirteenthWord { font-size: clamp(12px, 3.4vw, 16px); }
+  .fourteenthLayout { padding: 5%; }
+  .letterEnvelope { width: 87%; height: 68%; }
+  .letterPaper { left: 8%; width: 84%; height: 88%; padding: 7% 8%; transform: translateY(45%); }
+  .letterPaperOpen { left: 5%; width: 90%; height: 94%; padding: 7% 8%; transform: translateY(-6%) rotate(-0.5deg); }
+  .letterEyebrow { font-size: clamp(10px, 2.5vw, 14px); }
+  .letterOpenHint { font-size: clamp(7px, 1.8vw, 9px); }
+  .letterBody { gap: 4px; margin-top: 6%; font-size: clamp(8px, 2.15vw, 10px); line-height: 1.3; }
+  .envelopeSeal { width: clamp(20px, 6vw, 29px); font-size: clamp(11px, 3vw, 15px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .book,
   .cover,
   .spread {
+    transition-duration: 1ms;
+    transition-delay: 0ms;
+  }
+  .letterPaper,
+  .letterBody {
     transition-duration: 1ms;
     transition-delay: 0ms;
   }

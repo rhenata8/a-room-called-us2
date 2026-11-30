@@ -11,14 +11,17 @@ function BookPage({
   isOpen,
   onTurn,
   children,
+  hasInteractiveContent = false,
 }: {
   className: string;
   label: string;
   isOpen: boolean;
   onTurn: () => void;
   children: ReactNode;
+  hasInteractiveContent?: boolean;
 }) {
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       onTurn();
@@ -28,13 +31,36 @@ function BookPage({
   return (
     <div
       className={className}
-      role="button"
-      tabIndex={isOpen ? 0 : -1}
+      role={hasInteractiveContent ? "group" : "button"}
+      tabIndex={hasInteractiveContent ? undefined : isOpen ? 0 : -1}
       aria-label={label}
-      onClick={onTurn}
+      onClick={(event) => {
+        if (
+          hasInteractiveContent &&
+          event.target instanceof Element &&
+          event.target.closest("[data-page-interactive]")
+        ) {
+          return;
+        }
+        onTurn();
+      }}
       onKeyDown={handleKeyDown}
     >
       {children}
+      {hasInteractiveContent ? (
+        <button
+          className={styles.visuallyHidden}
+          type="button"
+          tabIndex={isOpen ? 0 : -1}
+          aria-label={`Turn page: ${label}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            onTurn();
+          }}
+        >
+          Turn page
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -412,6 +438,85 @@ function TwelfthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }
   );
 }
 
+function ThirteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  const memories = [
+    { src: "/images/13%20(1).JPG", alt: "Foto kenangan pasangan, foto 1", word: "I" },
+    { src: "/images/13%20(2).jpg", alt: "Foto kenangan pasangan, foto 2", word: "love" },
+    { src: "/images/13%20(3).jpg", alt: "Foto kenangan pasangan, foto 3", word: "you" },
+  ];
+
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.thirteenthPage} ${styles.clickablePage}`}
+      label="Page 13. Click to return to pages 11 and 12."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <div className={styles.thirteenthLayout}>
+        {memories.map((memory) => (
+          <div className={styles.thirteenthRow} key={memory.src}>
+            <div className={styles.thirteenthPhotoFrame}>
+              <Image
+                src={memory.src}
+                alt={memory.alt}
+                width={1200}
+                height={850}
+                className={styles.thirteenthPhoto}
+                sizes="(max-width: 640px) 30vw, 220px"
+              />
+            </div>
+            <p className={styles.thirteenthWord}>{memory.word}</p>
+          </div>
+        ))}
+      </div>
+    </BookPage>
+  );
+}
+
+function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  const [isLetterOpen, setIsLetterOpen] = useState(false);
+
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.fourteenthPage} ${styles.clickablePage}`}
+      label="Page 14. Click the paper to read the letter, or click elsewhere to turn the page."
+      isOpen={isOpen}
+      onTurn={onTurn}
+      hasInteractiveContent
+    >
+      <div className={styles.fourteenthLayout}>
+        <div className={`${styles.letterEnvelope} ${isLetterOpen ? styles.letterEnvelopeOpen : ""}`}>
+          <div className={styles.envelopeBack} aria-hidden="true" />
+          <button
+            type="button"
+            className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}
+            data-page-interactive
+            aria-expanded={isLetterOpen}
+            aria-controls="birthday-page-14-letter-body"
+            aria-label={isLetterOpen ? "Close the birthday letter" : "Click the paper to read the birthday letter"}
+            onClick={() => setIsLetterOpen((current) => !current)}
+          >
+            <span className={styles.letterEyebrow}>A little note for you</span>
+            <span className={styles.letterOpenHint}>
+              {isLetterOpen ? "Tap to fold" : "Click the paper to read"}
+            </span>
+            <div id="birthday-page-14-letter-body" className={styles.letterBody} aria-hidden={!isLetterOpen}>
+              <p className={styles.letterGreeting}>My dearest,</p>
+              <p>
+                Thank you for filling my days with warmth, laughter, and love. I hope you always
+                remember how deeply you are cherished.
+              </p>
+              <p className={styles.letterSignoff}>I love you, always.</p>
+            </div>
+          </button>
+          <div className={styles.envelopePocket} aria-hidden="true" />
+          <span className={styles.envelopeSeal} aria-hidden="true">♥</span>
+        </div>
+      </div>
+    </BookPage>
+  );
+}
+
 function GuestMessagePage({
   isOpen,
   onTurn,
@@ -445,7 +550,7 @@ export default function BirthdayBook() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const { messages } = useGuestMessages();
   const guestMessages = messages;
-  const totalSpreads = 6 + Math.ceil(guestMessages.length / 2);
+  const totalSpreads = 7 + Math.ceil(guestMessages.length / 2);
 
   const closeOrOpenBook = () => {
     if (isOpen) setSpreadIndex(0);
@@ -508,25 +613,30 @@ export default function BirthdayBook() {
                 <EleventhPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <TwelfthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
+            ) : spreadIndex === 6 ? (
+              <>
+                <ThirteenthPage isOpen={isOpen} onTurn={() => turnPage("left")} />
+                <FourteenthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
+              </>
             ) : (
               <>
-                {guestMessages[(spreadIndex - 6) * 2] ? (
+                {guestMessages[(spreadIndex - 7) * 2] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("left")}
-                    message={guestMessages[(spreadIndex - 6) * 2].content}
-                    pageNumber={(spreadIndex - 6) * 2 + 13}
+                    message={guestMessages[(spreadIndex - 7) * 2].content}
+                    pageNumber={(spreadIndex - 7) * 2 + 15}
                     side="left"
                   />
                 ) : (
                   <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
                 )}
-                {guestMessages[(spreadIndex - 6) * 2 + 1] ? (
+                {guestMessages[(spreadIndex - 7) * 2 + 1] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("right")}
-                    message={guestMessages[(spreadIndex - 6) * 2 + 1].content}
-                    pageNumber={(spreadIndex - 6) * 2 + 14}
+                    message={guestMessages[(spreadIndex - 7) * 2 + 1].content}
+                    pageNumber={(spreadIndex - 7) * 2 + 16}
                     side="right"
                   />
                 ) : (
