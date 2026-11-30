@@ -966,8 +966,7 @@
 
 .eleventhLaceBeads,
 .eleventhLaceRing,
-.eleventhLaceStitch,
-.eleventhLaceFlourish {
+.eleventhLaceStitch {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -988,20 +987,16 @@
   stroke-dasharray: 2 6;
 }
 
-.eleventhLaceFlourish {
-  stroke-width: 3;
-}
-
 .eleventhMessage {
   position: absolute;
   top: 50%;
   left: 50%;
   display: grid;
-  width: 76%;
-  gap: 0.28em;
+  width: 82%;
+  gap: 0.2em;
   margin: 0;
   color: #7f252a;
-  font: italic 500 clamp(12px, 2.15vw, 22px)/1.25 Georgia, "Times New Roman", serif;
+  font: italic 500 clamp(11px, 1.85vw, 19px)/1.25 Georgia, "Times New Roman", serif;
   text-align: center;
   text-wrap: balance;
   transform: translate(-50%, -50%);
@@ -1034,7 +1029,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 88%;
+  width: 76%;
   height: auto;
   max-height: 83%;
   overflow: visible;
@@ -1094,9 +1089,9 @@
   .hbdDigit { gap: 2px; }
   .hbdCircle { width: min(100%, clamp(18px, 6.6vw, 30px)); font-size: clamp(7px, 1.8vw, 10px); }
   .tenthFootnote { bottom: 7%; gap: 4px; font-size: clamp(6px, 1.65vw, 9px); }
-  .eleventhMessage { width: 79%; font-size: clamp(9px, 2.55vw, 13px); }
+  .eleventhMessage { width: 84%; font-size: clamp(9px, 2.3vw, 12px); }
   .eleventhLace { inset: 4% 2%; }
-  .twelfthHouse { width: 91%; max-height: 80%; }
+  .twelfthHouse { width: 80%; max-height: 80%; }
   .twelfthQuote { top: 27%; width: 84%; font-size: clamp(9px, 2.25vw, 12px); }
   .twelfthQuote strong { font-size: clamp(17px, 4.2vw, 23px); }
 }

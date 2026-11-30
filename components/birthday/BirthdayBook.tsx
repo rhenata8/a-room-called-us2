@@ -369,7 +369,6 @@ function EleventhPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void 
           <ellipse className={styles.eleventhLaceBeads} cx="200" cy="260" rx="174" ry="230" />
           <ellipse className={styles.eleventhLaceRing} cx="200" cy="260" rx="158" ry="214" />
           <ellipse className={styles.eleventhLaceStitch} cx="200" cy="260" rx="145" ry="201" />
-          <path className={styles.eleventhLaceFlourish} d="M200 44c-20 22-18 42 0 58 18-16 20-36 0-58Zm0 374c-20 22-18 42 0 58 18-16 20-36 0-58ZM44 260c22-20 42-18 58 0-16 18-36 20-58 0Zm254 0c16-18 36-20 58 0-22 20-42 18-58 0Z" />
         </svg>
       </div>
       <p className={styles.eleventhMessage}>
