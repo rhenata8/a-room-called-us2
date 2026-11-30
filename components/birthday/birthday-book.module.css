@@ -367,6 +367,47 @@
   background-size: clamp(48px, 8vw, 96px) clamp(48px, 8vw, 96px);
 }
 
+.guestMessagePage {
+  background:
+    repeating-linear-gradient(0deg, #fff6df 0 26px, rgba(157, 52, 53, 0.29) 26px 27px),
+    #fff6df;
+}
+
+.guestMessageLeft {
+  border-right: 1px solid rgba(91, 47, 36, 0.22);
+}
+
+.guestMessageContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 7% 8%;
+}
+
+.guestMessageKicker {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #832f2e;
+  font: 700 clamp(7px, 1vw, 10px)/1.3 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guestMessageText {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 8px 0 0;
+  overflow-y: auto;
+  color: #552c29;
+  font: italic 500 clamp(10px, 1.5vw, 16px)/27px Georgia, "Times New Roman", serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .aceCard {
   position: absolute;
   top: 50%;

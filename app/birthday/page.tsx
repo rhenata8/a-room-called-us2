@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import BirthdayBook from "@/components/birthday/BirthdayBook";
+import { GuestMessagesProvider } from "@/components/guest-messages/GuestMessagesProvider";
 import styles from "./birthday.module.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,9 @@ export default function BirthdayPage() {
       <Link className={styles.backLink} href="/home">
         <span aria-hidden="true">←</span> Back to our living room
       </Link>
-      <BirthdayBook />
+      <GuestMessagesProvider>
+        <BirthdayBook />
+      </GuestMessagesProvider>
     </main>
   );
 }

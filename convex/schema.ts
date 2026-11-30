@@ -35,6 +35,10 @@ const schema = defineSchema({
   })
     .index("by_room_character", ["roomId", "character"])
     .index("by_visitorId", ["visitorId"]),
+  guestMessages: defineTable({
+    content: v.string(),
+    submittedAt: v.number(),
+  }).index("by_submittedAt", ["submittedAt"]),
 });
 
 export default schema;

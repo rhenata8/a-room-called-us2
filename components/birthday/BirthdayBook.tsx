@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import styles from "./birthday-book.module.css";
+import { useGuestMessages } from "@/components/guest-messages/GuestMessagesProvider";
 
 function BookPage({
   className,
@@ -189,7 +190,7 @@ function SixthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
   return (
     <BookPage
       className={`${styles.page} ${styles.acePage} ${styles.clickablePage}`}
-      label="Page 6. Click to return to pages 1 and 2."
+      label="Page 6. Click to turn to the guest-message pages."
       isOpen={isOpen}
       onTurn={onTurn}
     >
@@ -210,9 +211,40 @@ function SixthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
   );
 }
 
+function GuestMessagePage({
+  isOpen,
+  onTurn,
+  message,
+  pageNumber,
+  side,
+}: {
+  isOpen: boolean;
+  onTurn: () => void;
+  message: string;
+  pageNumber: number;
+  side: "left" | "right";
+}) {
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.guestMessagePage} ${side === "left" ? styles.guestMessageLeft : styles.guestMessageRight} ${styles.clickablePage}`}
+      label={`Lembar ucapan ${pageNumber}. Klik untuk berpindah halaman.`}
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <article className={styles.guestMessageContent}>
+        <p className={styles.guestMessageKicker}>A slice for Tiyo</p>
+        <p className={styles.guestMessageText}>{message}</p>
+      </article>
+    </BookPage>
+  );
+}
+
 export default function BirthdayBook() {
   const [isOpen, setIsOpen] = useState(false);
   const [spreadIndex, setSpreadIndex] = useState(0);
+  const { messages } = useGuestMessages();
+  const guestMessages = messages;
+  const totalSpreads = 3 + Math.ceil(guestMessages.length / 2);
 
   const closeOrOpenBook = () => {
     if (isOpen) setSpreadIndex(0);
@@ -221,7 +253,7 @@ export default function BirthdayBook() {
 
   const turnPage = (side: "left" | "right") => {
     if (side === "right") {
-      setSpreadIndex((current) => (current + 1) % 3);
+      setSpreadIndex((current) => Math.min(current + 1, totalSpreads - 1));
       return;
     }
     if (spreadIndex === 0) {
@@ -255,10 +287,35 @@ export default function BirthdayBook() {
                 <ThirdPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <FourthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
-            ) : (
+            ) : spreadIndex === 2 ? (
               <>
                 <FifthPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <SixthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
+              </>
+            ) : (
+              <>
+                {guestMessages[(spreadIndex - 3) * 2] ? (
+                  <GuestMessagePage
+                    isOpen={isOpen}
+                    onTurn={() => turnPage("left")}
+                    message={guestMessages[(spreadIndex - 3) * 2].content}
+                    pageNumber={(spreadIndex - 3) * 2 + 7}
+                    side="left"
+                  />
+                ) : (
+                  <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
+                )}
+                {guestMessages[(spreadIndex - 3) * 2 + 1] ? (
+                  <GuestMessagePage
+                    isOpen={isOpen}
+                    onTurn={() => turnPage("right")}
+                    message={guestMessages[(spreadIndex - 3) * 2 + 1].content}
+                    pageNumber={(spreadIndex - 3) * 2 + 8}
+                    side="right"
+                  />
+                ) : (
+                  <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
+                )}
               </>
             )}
           </div>

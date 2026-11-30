@@ -9,6 +9,7 @@
  */
 
 import type * as characters from "../characters.js";
+import type * as guestMessages from "../guestMessages.js";
 import type * as movement from "../movement.js";
 import type * as presence from "../presence.js";
 
@@ -20,6 +21,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   characters: typeof characters;
+  guestMessages: typeof guestMessages;
   movement: typeof movement;
   presence: typeof presence;
 }>;
