@@ -4,108 +4,103 @@
   place-items: center;
   padding: clamp(12px, 3vw, 30px);
   background:
-    radial-gradient(ellipse at 50% 8%, rgba(255, 229, 215, 0.2), transparent 48%),
+    radial-gradient(ellipse at 50% 8%, rgba(255, 229, 215, 0.18), transparent 48%),
     linear-gradient(145deg, #35171d, #5c202b 56%, #391920);
 }
 
-.paper {
+.book {
+  width: min(1080px, 100%);
+  filter: drop-shadow(0 28px 48px rgba(12, 4, 5, 0.42));
+}
+
+.spread {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  width: min(100%, 650px);
-  min-height: min(820px, calc(100svh - 40px));
-  flex-direction: column;
-  box-sizing: border-box;
-  padding: clamp(30px, 6vw, 56px) clamp(24px, 7vw, 62px) 26px clamp(34px, 8vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid rgba(116, 69, 50, 0.22);
+  border: 1px solid rgba(101, 48, 42, 0.54);
+  border-radius: 5px 8px 8px 5px;
+  background: #fbf1df;
+  color: #4b3029;
+  isolation: isolate;
+}
+
+.spread::after {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 22px;
+  background: linear-gradient(90deg, rgba(75, 38, 30, 0.15), rgba(93, 52, 39, 0.04) 38%, rgba(255, 250, 239, 0.2) 51%, rgba(84, 43, 35, 0.11));
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.pageSheet {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: min(700px, calc(100svh - 60px));
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow: hidden;
   background-color: #fbf1df;
   background-image:
-    linear-gradient(90deg, transparent 0 36px, rgba(155, 65, 62, 0.22) 36px 37px, transparent 37px),
-    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(157, 52, 53, 0.19) 31px 32px);
-  box-shadow: 0 24px 70px rgba(10, 4, 5, 0.34), inset 0 0 0 5px rgba(255, 250, 239, 0.3);
-  color: #4b3029;
+    linear-gradient(90deg, transparent 0 43px, rgba(155, 65, 62, 0.23) 43px 44px, transparent 44px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, rgba(157, 52, 53, 0.2) 31px 32px);
 }
 
-.paper::before {
-  position: absolute;
-  z-index: -1;
-  top: 62px;
-  left: 16px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid rgba(139, 82, 66, 0.2);
-  border-radius: 50%;
-  background: rgba(132, 75, 61, 0.18);
-  box-shadow: 0 60px 0 rgba(132, 75, 61, 0.18), 0 120px 0 rgba(132, 75, 61, 0.18), 0 180px 0 rgba(132, 75, 61, 0.18);
-  content: "";
+.writingPage {
+  padding: 66px 42px 30px 62px;
+  box-shadow: inset -8px 0 16px -16px rgba(38, 16, 15, 0.7);
 }
 
-.header {
-  position: relative;
-  z-index: 1;
-  max-width: 48ch;
-}
-
-.eyebrow {
-  margin: 0 0 6px;
-  color: #8d3938;
-  font: 700 10px/1.4 Arial, Helvetica, sans-serif;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-}
-
-.title {
-  margin: 0;
-  color: #6f2023;
-  font: italic 500 clamp(35px, 7vw, 54px)/1.08 Georgia, "Times New Roman", serif;
-  letter-spacing: -0.035em;
-}
-
-.intro {
-  max-width: 46ch;
-  margin: 11px 0 0;
-  color: #674b3c;
-  font: 400 14px/1.55 Georgia, "Times New Roman", serif;
+.introPage {
+  padding: 58px 54px 28px 62px;
+  box-shadow: inset 8px 0 16px -16px rgba(38, 16, 15, 0.7);
 }
 
 .form {
-  position: relative;
-  z-index: 1;
   display: flex;
+  min-height: 100%;
+  flex: 1;
   flex-direction: column;
-  margin-top: clamp(24px, 5vh, 42px);
 }
 
-.label {
-  color: #712729;
-  font: 700 15px/1.4 Georgia, "Times New Roman", serif;
-}
-
-.helper {
-  margin: 4px 0 12px;
-  color: #72594b;
-  font: 400 12px/1.45 Arial, Helvetica, sans-serif;
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .textarea {
   display: block;
   width: 100%;
   min-height: 256px;
+  flex: 1 1 auto;
   box-sizing: border-box;
-  padding: 1px 8px 0 4px;
+  margin: 0;
+  padding: 0 2px;
   border: 0;
   border-radius: 0;
   outline: none;
-  background-color: rgba(251, 241, 223, 0.96);
-  background-image: repeating-linear-gradient(
+  appearance: none;
+  background: repeating-linear-gradient(
     to bottom,
     transparent 0 31px,
-    rgba(157, 52, 53, 0.31) 31px 32px
+    rgba(157, 52, 53, 0.34) 31px 32px
   );
   color: #592b2b;
-  font: 500 15px/32px Georgia, "Times New Roman", serif;
-  resize: vertical;
+  caret-color: #8d3938;
+  font: 500 16px/32px Georgia, "Times New Roman", serif;
+  resize: none;
 }
 
 .textarea::placeholder {
@@ -114,43 +109,51 @@
 }
 
 .textarea:focus-visible {
-  outline: 2px solid #8d3938;
-  outline-offset: 3px;
+  outline: none;
 }
 
 .textarea[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 1px #9c3232;
+  text-decoration: underline wavy #9c3232;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.helper {
+  margin: 14px 0 0;
+  color: #72594b;
+  font: 400 11px/1.5 Arial, Helvetica, sans-serif;
 }
 
 .formFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .counter {
   margin: 0;
   color: #785d4c;
-  font: 400 11px/1.45 Arial, Helvetica, sans-serif;
+  font: 400 10px/1.45 Arial, Helvetica, sans-serif;
 }
 
 .submitButton {
   display: inline-flex;
-  min-width: 142px;
-  min-height: 46px;
+  min-width: 138px;
+  min-height: 44px;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  padding: 10px 16px;
   border: 1px solid #692126;
   border-radius: 2px;
   background: #74282c;
   color: #fff4e4;
   cursor: pointer;
-  font: 700 12px/1.2 Arial, Helvetica, sans-serif;
-  letter-spacing: 0.04em;
+  font: 700 11px/1.2 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
@@ -174,7 +177,7 @@
   min-height: 18px;
   margin: 9px 0 0;
   color: #72594b;
-  font: 400 12px/1.5 Arial, Helvetica, sans-serif;
+  font: 400 11px/1.5 Arial, Helvetica, sans-serif;
 }
 
 .storageNotice {
@@ -189,10 +192,48 @@
   color: #982f31;
 }
 
+.introCopy {
+  position: relative;
+  z-index: 1;
+  max-width: 42ch;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #8d3938;
+  font: 700 10px/1.4 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 12ch;
+  margin: 0;
+  color: #6f2023;
+  font: italic 500 clamp(31px, 4.2vw, 47px)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+}
+
+.title span {
+  display: block;
+  margin-top: 8px;
+  color: #53352f;
+  font: 500 clamp(21px, 3vw, 29px)/1.22 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.03em;
+}
+
+.intro {
+  max-width: 36ch;
+  margin: 20px 0 0;
+  color: #674b3c;
+  font: 400 14px/1.65 Georgia, "Times New Roman", serif;
+}
+
 .birthdayMark {
+  position: relative;
   display: flex;
-  width: min(44%, 208px);
-  height: clamp(145px, 22vh, 205px);
+  width: min(100%, 340px);
+  height: clamp(250px, 37vh, 355px);
   flex: 0 0 auto;
   flex-direction: column;
   align-items: flex-end;
@@ -202,13 +243,40 @@
   pointer-events: none;
 }
 
-.birthdayMark figcaption {
-  position: relative;
+.birthdayTitle {
+  position: absolute;
   z-index: 1;
-  margin: 0 8px -3px 0;
-  color: #752629;
-  font: italic 600 clamp(12px, 2.4vw, 17px)/1.2 Georgia, "Times New Roman", serif;
-  white-space: nowrap;
+  top: 6px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #77272d;
+  font: italic 500 clamp(22px, 3.1vw, 34px)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+  text-shadow: 0 1px rgba(255, 249, 231, 0.65);
+  transform: rotate(-5deg);
+}
+
+.birthdayTitle::before,
+.birthdayTitle::after {
+  width: 20px;
+  height: 1px;
+  background: #a36b4d;
+  content: "";
+}
+
+.turns {
+  align-self: flex-start;
+  margin-top: 3px;
+  color: #9b5947;
+  font: italic 500 0.48em/1 Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
+
+.age {
+  color: #9d3941;
+  font: 500 1.15em/0.8 Georgia, "Times New Roman", serif;
 }
 
 .photoCutout {
@@ -219,58 +287,85 @@
   object-position: bottom right;
 }
 
-@media (max-width: 520px) {
+.pageNumber {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  color: rgba(125, 74, 56, 0.65);
+  font: 700 9px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.2em;
+}
+
+@media (max-width: 760px) {
   .page {
-    padding: 10px;
+    padding: 14px;
   }
 
-  .paper {
-    min-height: max(640px, calc(100svh - 20px));
-    padding: 28px 20px 18px 42px;
-    background-image:
-      linear-gradient(90deg, transparent 0 25px, rgba(155, 65, 62, 0.22) 25px 26px, transparent 26px),
-      repeating-linear-gradient(to bottom, transparent 0 31px, rgba(157, 52, 53, 0.19) 31px 32px);
+  .book {
+    width: min(560px, 100%);
   }
 
-  .paper::before {
-    top: 48px;
-    left: 10px;
-    width: 7px;
-    height: 7px;
-    box-shadow: 0 54px 0 rgba(132, 75, 61, 0.18), 0 108px 0 rgba(132, 75, 61, 0.18), 0 162px 0 rgba(132, 75, 61, 0.18);
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 6px;
+  }
+
+  .spread::after {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(75, 38, 30, 0.12), rgba(255, 250, 239, 0.15) 50%, rgba(84, 43, 35, 0.1));
+    transform: translateY(-50%);
+  }
+
+  .pageSheet {
+    min-height: 520px;
+  }
+
+  .writingPage {
+    min-height: min(610px, calc(100svh - 32px));
+    padding: 44px 24px 24px 42px;
+  }
+
+  .introPage {
+    min-height: 590px;
+    padding: 48px 34px 26px 42px;
   }
 
   .intro {
     font-size: 13px;
   }
 
-  .form {
-    margin-top: 22px;
+  .birthdayMark {
+    width: min(80%, 320px);
+    height: 285px;
   }
 
-  .textarea {
-    min-height: 240px;
-    font-size: 14px;
+  .birthdayTitle {
+    right: 12px;
   }
+}
 
+@media (max-width: 420px) {
   .formFooter {
     align-items: flex-start;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
   }
 
   .submitButton {
     min-width: 150px;
-    min-height: 46px;
   }
 
-  .birthdayMark {
-    width: min(43%, 152px);
-    height: 148px;
+  .pageSheet {
+    min-height: 540px;
   }
 
-  .birthdayMark figcaption {
-    font-size: 13px;
+  .introPage {
+    min-height: 560px;
   }
 }
 

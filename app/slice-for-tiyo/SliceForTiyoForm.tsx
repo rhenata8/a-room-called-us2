@@ -24,7 +24,7 @@ export default function SliceForTiyoForm() {
     saving: "Menyimpan ucapanmu…",
     success: "Ucapanmu sudah tersimpan dan masuk ke halaman terakhir buku. Terima kasih!",
     failed: "Ucapan belum terkirim. Periksa koneksi lalu coba lagi.",
-    empty: "Tulis ucapan untuk Tiyo sebelum mengirim.",
+    empty: "Tulis ucapan untuk Theo sebelum mengirim.",
     tooManyLines: `Batasi ucapan menjadi ${MAX_EXPLICIT_LINES} baris atau kurang.`,
   }[feedback];
 
@@ -61,77 +61,89 @@ export default function SliceForTiyoForm() {
   };
 
   return (
-    <article className={styles.paper}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>A little note for a big day</p>
-        <h1 className={styles.title}>Slice for Tiyo</h1>
-        <p className={styles.intro}>
-          Tinggalkan satu ucapan kecil untuk Tiyo. Setelah dikirim, tulisanmu akan
-          menjadi lembar baru di bagian paling belakang buku ulang tahunnya.
-        </p>
-      </header>
+    <section className={styles.book} aria-label="Ucapan ulang tahun untuk Theo">
+      <div className={styles.spread}>
+        <article className={`${styles.pageSheet} ${styles.writingPage}`}>
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            <label className={styles.visuallyHidden} htmlFor="theo-message">
+              Tulis ucapanmu untuk Theo
+            </label>
+            <textarea
+              ref={textareaRef}
+              id="theo-message"
+              className={styles.textarea}
+              name="message"
+              value={message}
+              onChange={(event) => handleChange(event.target.value)}
+              rows={8}
+              maxLength={MAX_MESSAGE_LENGTH}
+              required
+              aria-invalid={isInvalid || undefined}
+              aria-describedby="message-guidance message-counter message-feedback"
+              placeholder="Tulis ucapanmu di sini…"
+            />
+            <p className={styles.helper} id="message-guidance">
+              Maksimal {MAX_EXPLICIT_LINES} baris. Teks akan mengikuti garis kertas.
+            </p>
+            <div className={styles.formFooter}>
+              <p className={styles.counter} id="message-counter">
+                {message.length}/{MAX_MESSAGE_LENGTH} karakter · {lineCount}/{MAX_EXPLICIT_LINES} baris
+              </p>
+              <button
+                className={styles.submitButton}
+                type="submit"
+                disabled={isSaving || !isAvailable}
+              >
+                {isSaving ? "Mengirim…" : "Kirim ucapan"}
+              </button>
+            </div>
+            {!isAvailable && (
+              <p className={styles.storageNotice} role="status">
+                Penyimpanan ucapan belum aktif. Coba lagi nanti.
+              </p>
+            )}
+            <p
+              className={`${styles.feedback} ${feedback === "success" ? styles.success : ""} ${feedback === "failed" || isInvalid ? styles.error : ""}`}
+              id="message-feedback"
+              aria-live={feedback === "failed" || isInvalid ? "assertive" : "polite"}
+              role={feedback === "failed" || isInvalid ? "alert" : "status"}
+            >
+              {feedbackText}
+            </p>
+          </form>
+        </article>
 
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <label className={styles.label} htmlFor="tiyo-message">
-          Ucapanmu untuk Tiyo
-        </label>
-        <p className={styles.helper} id="message-guidance">
-          Maksimal {MAX_EXPLICIT_LINES} baris. Teks yang panjang akan mengikuti
-          garis saat berpindah ke baris berikutnya.
-        </p>
-        <textarea
-          ref={textareaRef}
-          id="tiyo-message"
-          className={styles.textarea}
-          name="message"
-          value={message}
-          onChange={(event) => handleChange(event.target.value)}
-          rows={8}
-          maxLength={MAX_MESSAGE_LENGTH}
-          required
-          aria-invalid={isInvalid || undefined}
-          aria-describedby="message-guidance message-counter message-feedback"
-          placeholder="Tulis dari hati…"
-        />
-        <div className={styles.formFooter}>
-          <p className={styles.counter} id="message-counter">
-            {message.length}/{MAX_MESSAGE_LENGTH} karakter · {lineCount}/{MAX_EXPLICIT_LINES} baris
-          </p>
-          <button
-            className={styles.submitButton}
-            type="submit"
-            disabled={isSaving || !isAvailable}
-          >
-            {isSaving ? "Mengirim…" : "Kirim ucapan"}
-          </button>
-        </div>
-        {!isAvailable && (
-          <p className={styles.storageNotice} role="status">
-            Penyimpanan ucapan belum aktif. Coba lagi nanti.
-          </p>
-        )}
-        <p
-          className={`${styles.feedback} ${feedback === "success" ? styles.success : ""} ${feedback === "failed" || isInvalid ? styles.error : ""}`}
-          id="message-feedback"
-          aria-live={feedback === "failed" || isInvalid ? "assertive" : "polite"}
-          role={feedback === "failed" || isInvalid ? "alert" : "status"}
-        >
-          {feedbackText}
-        </p>
-      </form>
+        <article className={`${styles.pageSheet} ${styles.introPage}`}>
+          <div className={styles.introCopy}>
+            <p className={styles.eyebrow}>Little note for a big day</p>
+            <h1 className={styles.title}>
+              For <span>Ahimsa Jenner<br />Bram Saisto Kusuma</span>
+            </h1>
+            <p className={styles.intro}>
+              Tinggalkan satu ucapan kecil untuk Theo. Setelah dikirim, pesanmu akan
+              menjadi lembar paling belakang di buku ulang tahunnya.
+            </p>
+          </div>
 
-      <figure className={styles.birthdayMark}>
-        <figcaption>Tiyo turns 22</figcaption>
-        <Image
-          src="/images/foto-bawah-cutout.png"
-          alt="Potret masa kecil Tiyo"
-          width={1150}
-          height={1368}
-          sizes="(max-width: 520px) 38vw, 190px"
-          className={styles.photoCutout}
-          priority
-        />
-      </figure>
-    </article>
+          <figure className={styles.birthdayMark}>
+            <figcaption className={styles.birthdayTitle}>
+              <span>Theo</span>
+              <span className={styles.turns}>Turns</span>
+              <span className={styles.age}>22</span>
+            </figcaption>
+            <Image
+              src="/images/foto-bawah-cutout.png"
+              alt="Potret masa kecil Theo"
+              width={1150}
+              height={1368}
+              sizes="(max-width: 760px) 48vw, 250px"
+              className={styles.photoCutout}
+              priority
+            />
+            <span className={styles.pageNumber} aria-hidden="true">02</span>
+          </figure>
+        </article>
+      </div>
+    </section>
   );
 }
