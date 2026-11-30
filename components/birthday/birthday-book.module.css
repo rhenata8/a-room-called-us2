@@ -1029,7 +1029,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 76%;
+  width: 84%;
   height: auto;
   max-height: 83%;
   overflow: visible;
@@ -1091,7 +1091,7 @@
   .tenthFootnote { bottom: 7%; gap: 4px; font-size: clamp(6px, 1.65vw, 9px); }
   .eleventhMessage { width: 84%; font-size: clamp(9px, 2.3vw, 12px); }
   .eleventhLace { inset: 4% 2%; }
-  .twelfthHouse { width: 80%; max-height: 80%; }
+  .twelfthHouse { width: 86%; max-height: 80%; }
   .twelfthQuote { top: 27%; width: 84%; font-size: clamp(9px, 2.25vw, 12px); }
   .twelfthQuote strong { font-size: clamp(17px, 4.2vw, 23px); }
 }
