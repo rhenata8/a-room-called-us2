@@ -190,7 +190,7 @@ function SixthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
   return (
     <BookPage
       className={`${styles.page} ${styles.acePage} ${styles.clickablePage}`}
-      label="Page 6. Click to turn to the guest-message pages."
+      label="Page 6. Click to turn to pages 7 and 8."
       isOpen={isOpen}
       onTurn={onTurn}
     >
@@ -207,6 +207,74 @@ function SixthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
           <span>A</span><span>♥</span>
         </span>
       </div>
+    </BookPage>
+  );
+}
+
+function SeventhPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  const photos = [
+    { src: "/images/7%20(1).jpeg", width: 960, height: 1280, alt: "Kenangan Tyo dan pasangan, foto satu" },
+    { src: "/images/7%20(2).jpeg", width: 1280, height: 960, alt: "Kenangan Tyo dan pasangan, foto dua" },
+    { src: "/images/7%20(3).jpeg", width: 1280, height: 960, alt: "Kenangan Tyo dan pasangan, foto tiga" },
+    { src: "/images/7%20(4).jpeg", width: 1280, height: 960, alt: "Kenangan Tyo dan pasangan, foto empat" },
+  ];
+
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.seventhPage} ${styles.clickablePage}`}
+      label="Page 7. Click to return to pages 5 and 6."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <div className={styles.seventhMessage}>
+        <p className={styles.seventhLine}>
+          May <Image src={photos[0].src} alt={photos[0].alt} width={photos[0].width} height={photos[0].height} className={styles.seventhPhoto} /> this year
+        </p>
+        <p className={styles.seventhLine}>
+          be as kind <Image src={photos[1].src} alt={photos[1].alt} width={photos[1].width} height={photos[1].height} className={styles.seventhPhoto} /> to
+        </p>
+        <p className={styles.seventhLine}>
+          you <Image src={photos[2].src} alt={photos[2].alt} width={photos[2].width} height={photos[2].height} className={styles.seventhPhoto} /> as you have been
+        </p>
+        <p className={styles.seventhLine}>
+          to <Image src={photos[3].src} alt={photos[3].alt} width={photos[3].width} height={photos[3].height} className={styles.seventhPhoto} /> me.
+        </p>
+      </div>
+    </BookPage>
+  );
+}
+
+function EighthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  return (
+    <BookPage
+      className={`${styles.page} ${styles.eighthPage} ${styles.clickablePage}`}
+      label="Page 8. Click to turn to guest messages."
+      isOpen={isOpen}
+      onTurn={onTurn}
+    >
+      <span className={`${styles.eighthStar} ${styles.eighthStarTop}`} aria-hidden="true">✦</span>
+      <span className={`${styles.eighthStar} ${styles.eighthStarBottom}`} aria-hidden="true">✦</span>
+      <span className={`${styles.eighthStar} ${styles.eighthStarSmall}`} aria-hidden="true">✧</span>
+      <svg className={styles.loveFrame} viewBox="0 0 400 360" role="img" aria-label="Foto Tyo di dalam bingkai hati renda">
+        <defs>
+          <clipPath id="eighth-page-heart-window">
+            <path d="M200 315C172 291 62 215 62 137c0-48 34-79 76-79 28 0 49 14 62 39 13-25 34-39 62-39 42 0 76 31 76 79 0 78-110 154-138 178Z" />
+          </clipPath>
+        </defs>
+        <path className={styles.laceHeart} d="M200 338C164 308 35 221 35 128 35 66 78 28 130 28c31 0 55 15 70 43 15-28 39-43 70-43 52 0 95 38 95 100 0 93-129 180-165 210Z" />
+        <image
+          href="/images/8%20(2).jpeg"
+          x="55"
+          y="42"
+          width="290"
+          height="282"
+          preserveAspectRatio="xMidYMid slice"
+          clipPath="url(#eighth-page-heart-window)"
+        />
+        <path className={styles.laceStitch} d="M200 321C168 295 51 216 51 130 51 77 87 45 131 45c31 0 54 17 69 47 15-30 38-47 69-47 44 0 80 32 80 85 0 86-117 165-149 191Z" />
+        <path className={styles.heartWindowEdge} d="M200 315C172 291 62 215 62 137c0-48 34-79 76-79 28 0 49 14 62 39 13-25 34-39 62-39 42 0 76 31 76 79 0 78-110 154-138 178Z" />
+        <path className={styles.laceHeartMark} d="M200 78c-10-12-25-3-18 9l18 18 18-18c7-12-8-21-18-9Z" />
+      </svg>
     </BookPage>
   );
 }
@@ -244,7 +312,7 @@ export default function BirthdayBook() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const { messages } = useGuestMessages();
   const guestMessages = messages;
-  const totalSpreads = 3 + Math.ceil(guestMessages.length / 2);
+  const totalSpreads = 4 + Math.ceil(guestMessages.length / 2);
 
   const closeOrOpenBook = () => {
     if (isOpen) setSpreadIndex(0);
@@ -292,25 +360,30 @@ export default function BirthdayBook() {
                 <FifthPage isOpen={isOpen} onTurn={() => turnPage("left")} />
                 <SixthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
               </>
+            ) : spreadIndex === 3 ? (
+              <>
+                <SeventhPage isOpen={isOpen} onTurn={() => turnPage("left")} />
+                <EighthPage isOpen={isOpen} onTurn={() => turnPage("right")} />
+              </>
             ) : (
               <>
-                {guestMessages[(spreadIndex - 3) * 2] ? (
+                {guestMessages[(spreadIndex - 4) * 2] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("left")}
-                    message={guestMessages[(spreadIndex - 3) * 2].content}
-                    pageNumber={(spreadIndex - 3) * 2 + 7}
+                    message={guestMessages[(spreadIndex - 4) * 2].content}
+                    pageNumber={(spreadIndex - 4) * 2 + 9}
                     side="left"
                   />
                 ) : (
                   <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
                 )}
-                {guestMessages[(spreadIndex - 3) * 2 + 1] ? (
+                {guestMessages[(spreadIndex - 4) * 2 + 1] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("right")}
-                    message={guestMessages[(spreadIndex - 3) * 2 + 1].content}
-                    pageNumber={(spreadIndex - 3) * 2 + 8}
+                    message={guestMessages[(spreadIndex - 4) * 2 + 1].content}
+                    pageNumber={(spreadIndex - 4) * 2 + 10}
                     side="right"
                   />
                 ) : (
