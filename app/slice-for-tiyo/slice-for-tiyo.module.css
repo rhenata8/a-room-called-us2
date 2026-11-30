@@ -93,12 +93,7 @@
   border-radius: 0;
   outline: none;
   appearance: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 31px,
-    rgba(157, 52, 53, 0.2) 31px 32px
-  );
-  background-position: 0 -2px;
+  background: transparent;
   color: #592b2b;
   caret-color: #8d3938;
   font: 500 16px/32px Georgia, "Times New Roman", serif;
@@ -308,25 +303,35 @@
   }
 
   .spread {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-radius: 4px 6px 6px 4px;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 6px;
+  }
+
+  .spread::after {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 18px;
+    background: linear-gradient(180deg, rgba(75, 38, 30, 0.12), rgba(255, 250, 239, 0.15) 50%, rgba(84, 43, 35, 0.1));
+    transform: translateY(-50%);
   }
 
   .pageSheet {
-    min-height: min(590px, calc(100svh - 16px));
+    min-height: 520px;
   }
 
   .writingPage {
-    padding: 44px 12px 18px 24px;
-  }
-
-  .textarea {
-    background-position: 0 12px;
-    font-size: 14px;
+    order: 1;
+    min-height: min(610px, calc(100svh - 32px));
+    padding: 44px 24px 24px 42px;
   }
 
   .introPage {
-    padding: 38px 12px 18px 24px;
+    order: 0;
+    min-height: 560px;
+    padding: 48px 34px 26px 42px;
   }
 
   .eyebrow {
@@ -351,8 +356,8 @@
   }
 
   .birthdayMark {
-    width: 100%;
-    height: clamp(145px, 43vw, 220px);
+    width: min(80%, 320px);
+    height: 285px;
   }
 
   .birthdayTitle {
@@ -379,17 +384,17 @@
   }
 
   .pageSheet {
-    min-height: min(560px, calc(100svh - 16px));
+    min-height: 540px;
   }
 
   .writingPage {
-    padding-right: 8px;
-    padding-left: 20px;
+    min-height: min(610px, calc(100svh - 32px));
+    padding: 44px 24px 24px 42px;
   }
 
   .introPage {
-    padding-right: 8px;
-    padding-left: 20px;
+    min-height: 560px;
+    padding: 48px 34px 26px 42px;
   }
 
   .helper,
