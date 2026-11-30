@@ -314,6 +314,8 @@ function NinthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
 }
 
 function TenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
+  const twoShape = ["H", "B", "D", "", "", "H", "", "B", "", "D", "", "", "H", "B", "D"];
+
   return (
     <BookPage
       className={`${styles.page} ${styles.tenthPage} ${styles.clickablePage}`}
@@ -326,9 +328,23 @@ function TenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
           <span>Happiest</span>
           <span>Birthday</span>
         </div>
-        <div className={styles.ageTwentyTwo} aria-label="Tyo turns 22">
-          <span>2</span>
-          <span>2</span>
+        <div
+          className={styles.ageTwentyTwo}
+          role="img"
+          aria-label="Angka 22 tersusun dari bulatan huruf H, B, dan D"
+        >
+          {Array.from({ length: 2 }, (_, digitIndex) => (
+            <div className={styles.hbdDigit} key={digitIndex} aria-hidden="true">
+              {twoShape.map((letter, index) => (
+                <span
+                  className={letter ? styles.hbdCircle : styles.hbdSpacer}
+                  key={`${digitIndex}-${index}`}
+                >
+                  {letter}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
         <div className={styles.tenthFootnote}>
           <span>Happy Birthday my dear</span>
