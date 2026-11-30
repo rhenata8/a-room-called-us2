@@ -60,6 +60,7 @@
 .introPage {
   padding: 58px 54px 28px 62px;
   box-shadow: inset 8px 0 16px -16px rgba(38, 16, 15, 0.7);
+  background-image: none;
 }
 
 .form {
@@ -95,8 +96,9 @@
   background: repeating-linear-gradient(
     to bottom,
     transparent 0 31px,
-    rgba(157, 52, 53, 0.34) 31px 32px
+    rgba(157, 52, 53, 0.2) 31px 32px
   );
+  background-position: 0 -2px;
   color: #592b2b;
   caret-color: #8d3938;
   font: 500 16px/32px Georgia, "Times New Roman", serif;

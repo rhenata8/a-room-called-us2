@@ -24,7 +24,7 @@ export default function SliceForTiyoForm() {
     saving: "Menyimpan ucapanmu…",
     success: "Ucapanmu sudah tersimpan dan masuk ke halaman terakhir buku. Terima kasih!",
     failed: "Ucapan belum terkirim. Periksa koneksi lalu coba lagi.",
-    empty: "Tulis ucapan untuk Theo sebelum mengirim.",
+    empty: "Tulis ucapan untuk Tyo sebelum mengirim.",
     tooManyLines: `Batasi ucapan menjadi ${MAX_EXPLICIT_LINES} baris atau kurang.`,
   }[feedback];
 
@@ -61,12 +61,12 @@ export default function SliceForTiyoForm() {
   };
 
   return (
-    <section className={styles.book} aria-label="Ucapan ulang tahun untuk Theo">
+    <section className={styles.book} aria-label="Ucapan ulang tahun untuk Tyo">
       <div className={styles.spread}>
         <article className={`${styles.pageSheet} ${styles.writingPage}`}>
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
             <label className={styles.visuallyHidden} htmlFor="theo-message">
-              Tulis ucapanmu untuk Theo
+              Tulis ucapanmu untuk Tyo
             </label>
             <textarea
               ref={textareaRef}
@@ -117,23 +117,23 @@ export default function SliceForTiyoForm() {
           <div className={styles.introCopy}>
             <p className={styles.eyebrow}>Little note for a big day</p>
             <h1 className={styles.title}>
-              For <span>Ahimsa Jenner<br />Bram Saisto Kusuma</span>
+              For <span>Ahimsa Jenar<br />Bramsaifstyo<br />Kusuma</span>
             </h1>
             <p className={styles.intro}>
-              Tinggalkan satu ucapan kecil untuk Theo. Setelah dikirim, pesanmu akan
+              Tinggalkan satu ucapan kecil untuk Tyo. Setelah dikirim, pesanmu akan
               menjadi lembar paling belakang di buku ulang tahunnya.
             </p>
           </div>
 
           <figure className={styles.birthdayMark}>
             <figcaption className={styles.birthdayTitle}>
-              <span>Theo</span>
+              <span>Tyo</span>
               <span className={styles.turns}>Turns</span>
               <span className={styles.age}>22</span>
             </figcaption>
             <Image
               src="/images/foto-bawah-cutout.png"
-              alt="Potret masa kecil Theo"
+              alt="Potret masa kecil Tyo"
               width={1150}
               height={1368}
               sizes="(max-width: 760px) 48vw, 250px"
