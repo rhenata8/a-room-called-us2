@@ -1184,7 +1184,7 @@
   box-shadow: 0 3px 12px rgba(49, 20, 17, 0.16);
   text-align: left;
   cursor: pointer;
-  transform: translateY(45%);
+  transform: translateY(8%);
   transition: transform 650ms cubic-bezier(0.2, 0.72, 0.22, 1), width 650ms ease, left 650ms ease, height 650ms ease, box-shadow 650ms ease;
 }
 
@@ -1219,7 +1219,10 @@
   display: grid;
   gap: clamp(4px, 0.8vw, 8px);
   width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
   margin-top: 7%;
+  overflow-y: auto;
   color: #47322e;
   font: 500 clamp(10px, 1.45vw, 15px)/1.35 Georgia, "Times New Roman", serif;
   opacity: 0;
@@ -1255,6 +1258,7 @@
     linear-gradient(-32deg, transparent 49.4%, rgba(255, 236, 217, 0.16) 49.8%, transparent 50.2%),
     linear-gradient(145deg, #922a3b, #7b1d2d 64%, #641523);
   clip-path: polygon(0 34%, 50% 68%, 100% 34%, 100% 100%, 0 100%);
+  pointer-events: none;
 }
 
 .envelopeSeal {
@@ -1318,7 +1322,7 @@
   .thirteenthWord { font-size: clamp(12px, 3.4vw, 16px); }
   .fourteenthLayout { padding: 5%; }
   .letterEnvelope { width: 87%; height: 68%; }
-  .letterPaper { left: 8%; width: 84%; height: 88%; padding: 7% 8%; transform: translateY(45%); }
+  .letterPaper { left: 8%; width: 84%; height: 88%; padding: 7% 8%; transform: translateY(8%); }
   .letterPaperOpen { left: 5%; width: 90%; height: 94%; padding: 7% 8%; transform: translateY(-6%) rotate(-0.5deg); }
   .letterEyebrow { font-size: clamp(10px, 2.5vw, 14px); }
   .letterOpenHint { font-size: clamp(7px, 1.8vw, 9px); }

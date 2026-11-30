@@ -494,19 +494,42 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
             aria-expanded={isLetterOpen}
             aria-controls="birthday-page-14-letter-body"
             aria-label={isLetterOpen ? "Close the birthday letter" : "Click the paper to read the birthday letter"}
-            onClick={() => setIsLetterOpen((current) => !current)}
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsLetterOpen((current) => !current);
+            }}
           >
-            <span className={styles.letterEyebrow}>A little note for you</span>
+            <span className={styles.letterEyebrow}>Happy Birthday, Cintaku</span>
             <span className={styles.letterOpenHint}>
               {isLetterOpen ? "Tap to fold" : "Click the paper to read"}
             </span>
             <div id="birthday-page-14-letter-body" className={styles.letterBody} aria-hidden={!isLetterOpen}>
-              <p className={styles.letterGreeting}>My dearest,</p>
               <p>
-                Thank you for filling my days with warmth, laughter, and love. I hope you always
-                remember how deeply you are cherished.
+                Today is one of my favorite days of the year, because its the day the world was
+                gifted with u. Looking back at everything we&apos;ve shared, i find myself endlessly
+                grateful, not just for the big milestones, but for the quiet, ordinary moments that
+                feel extraordinary simply because i get to spend them with you.
               </p>
-              <p className={styles.letterSignoff}>I love you, always.</p>
+              <p>
+                Thank you for being my safe haven, my biggest supporter, and my favorite person to
+                come home to. Your kindness, patience, and the warmth you bring into my life mean
+                more to me than words could ever fully capture.
+              </p>
+              <p>
+                As you step into this new chapter, my greatest wish for you is that you feel just as
+                loved, cherished, and supported as you make me feel every single day. May this new
+                year of your life bring you deep peace, good health, and the fulfillment of the
+                dreams you hold closest to your heart. No matter what this year holds, i promise to
+                always be right here by your side, cheering you on, holding your hand, and loving
+                you a little more with every passing day.
+              </p>
+              <p>
+                Happy birthday, bub. Here is to you, to your happiness, and to many more birthdays
+                together.
+              </p>
+              <p className={styles.letterSignoff}>
+                Forever yours,<br />your pcar kecilllll eternally a princess
+              </p>
             </div>
           </button>
           <div className={styles.envelopePocket} aria-hidden="true" />
