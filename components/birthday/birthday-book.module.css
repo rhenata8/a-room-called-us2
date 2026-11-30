@@ -947,6 +947,122 @@
   transform: rotateY(180deg) translateZ(4px);
 }
 
+.eleventhPage {
+  background: #fff6df;
+}
+
+.eleventhLace {
+  position: absolute;
+  inset: 4% 3%;
+  color: #a33135;
+}
+
+.eleventhLace svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.eleventhLaceBeads,
+.eleventhLaceRing,
+.eleventhLaceStitch,
+.eleventhLaceFlourish {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eleventhLaceBeads {
+  stroke-width: 10;
+  stroke-dasharray: 1 8;
+}
+
+.eleventhLaceRing {
+  stroke-width: 3;
+}
+
+.eleventhLaceStitch {
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+}
+
+.eleventhLaceFlourish {
+  stroke-width: 3;
+}
+
+.eleventhMessage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 76%;
+  gap: 0.28em;
+  margin: 0;
+  color: #7f252a;
+  font: italic 500 clamp(12px, 2.15vw, 22px)/1.25 Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-wrap: balance;
+  transform: translate(-50%, -50%);
+}
+
+.twelfthPage {
+  isolation: isolate;
+  background: #573731;
+}
+
+.twelfthBackground {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(0.76) brightness(0.58);
+  object-fit: cover;
+  object-position: center 44%;
+}
+
+.twelfthShade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(35, 17, 15, 0.08), rgba(35, 17, 15, 0.22) 55%, rgba(35, 17, 15, 0.38));
+}
+
+.twelfthHouse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88%;
+  height: auto;
+  max-height: 83%;
+  overflow: visible;
+  color: #76212c;
+  filter: drop-shadow(0 5px 9px rgba(32, 13, 12, 0.42));
+  transform: translate(-50%, -50%);
+}
+
+.twelfthQuote {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  display: grid;
+  width: 82%;
+  gap: 0.06em;
+  margin: 0;
+  color: #fff0d8;
+  font: italic 500 clamp(12px, 2vw, 20px)/1.05 Georgia, "Times New Roman", serif;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(37, 15, 14, 0.55);
+  transform: translateX(-50%);
+}
+
+.twelfthQuote strong {
+  color: #fff5e2;
+  font: 600 clamp(20px, 3.2vw, 34px)/1.05 "Parisienne", Georgia, serif;
+}
+
 @media (max-width: 640px) {
   .experience { gap: 20px; }
   .stage { width: 96vw; }
@@ -978,6 +1094,11 @@
   .hbdDigit { gap: 2px; }
   .hbdCircle { width: min(100%, clamp(18px, 6.6vw, 30px)); font-size: clamp(7px, 1.8vw, 10px); }
   .tenthFootnote { bottom: 7%; gap: 4px; font-size: clamp(6px, 1.65vw, 9px); }
+  .eleventhMessage { width: 79%; font-size: clamp(9px, 2.55vw, 13px); }
+  .eleventhLace { inset: 4% 2%; }
+  .twelfthHouse { width: 91%; max-height: 80%; }
+  .twelfthQuote { top: 27%; width: 84%; font-size: clamp(9px, 2.25vw, 12px); }
+  .twelfthQuote strong { font-size: clamp(17px, 4.2vw, 23px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
