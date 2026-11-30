@@ -281,8 +281,8 @@ function EighthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void })
 
 function NinthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   const photos = [
-    { src: "/images/9%20(1).jpeg", alt: "Kenangan pasangan di dalam ruang merah" },
-    { src: "/images/9%20(2).jpeg", alt: "Momen kejutan lamaran" },
+    { src: "/images/9%20(1).JPG", alt: "Kenangan pasangan di dalam ruang merah" },
+    { src: "/images/9%20(2).JPG", alt: "Momen kejutan lamaran" },
   ];
 
   return (
