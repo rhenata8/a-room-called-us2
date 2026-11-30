@@ -6,7 +6,16 @@ import {
   useMutation,
   usePaginatedQuery,
 } from "convex/react";
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  Component,
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ErrorInfo,
+  type ReactNode,
+} from "react";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
 
@@ -29,6 +38,26 @@ const unavailableValue: GuestMessagesContextValue = {
 const GuestMessagesContext = createContext<GuestMessagesContextValue>(unavailableValue);
 const CONVEX_URL = process.env.NEXT_PUBLIC_CONVEX_URL?.trim();
 const PAGE_SIZE = 32;
+
+class GuestMessagesErrorBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { hasError: boolean }
+> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    void info;
+    console.error("Guest message sync is unavailable:", error);
+  }
+
+  render() {
+    return this.state.hasError ? this.props.fallback : this.props.children;
+  }
+}
 
 function SyncedGuestMessages({ children }: { children: ReactNode }) {
   const { results, status, loadMore } = usePaginatedQuery(
@@ -97,7 +126,15 @@ function ConnectedGuestMessages({
 
   return (
     <ConvexProvider client={client}>
-      <SyncedGuestMessages>{children}</SyncedGuestMessages>
+      <GuestMessagesErrorBoundary
+        fallback={
+          <GuestMessagesContext.Provider value={unavailableValue}>
+            {children}
+          </GuestMessagesContext.Provider>
+        }
+      >
+        <SyncedGuestMessages>{children}</SyncedGuestMessages>
+      </GuestMessagesErrorBoundary>
     </ConvexProvider>
   );
 }
