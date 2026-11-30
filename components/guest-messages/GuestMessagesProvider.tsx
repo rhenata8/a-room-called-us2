@@ -72,7 +72,28 @@ function ConnectedGuestMessages({
   children: ReactNode;
   url: string;
 }) {
-  const [client] = useState(() => new ConvexReactClient(url));
+  const [client, setClient] = useState<ConvexReactClient | null>(null);
+
+  useEffect(() => {
+    let convexClient: ConvexReactClient | null = null;
+    const setupTimer = window.setTimeout(() => {
+      convexClient = new ConvexReactClient(url);
+      setClient(convexClient);
+    }, 0);
+
+    return () => {
+      window.clearTimeout(setupTimer);
+      if (convexClient) void convexClient.close();
+    };
+  }, [url]);
+
+  if (!client) {
+    return (
+      <GuestMessagesContext.Provider value={unavailableValue}>
+        {children}
+      </GuestMessagesContext.Provider>
+    );
+  }
 
   return (
     <ConvexProvider client={client}>
