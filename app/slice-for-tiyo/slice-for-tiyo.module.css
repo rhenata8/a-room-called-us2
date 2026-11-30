@@ -115,32 +115,12 @@
   text-underline-offset: 4px;
 }
 
-.helper {
-  width: fit-content;
-  max-width: 100%;
-  margin: 17px 0 0 3px;
-  padding: 2px 4px;
-  background: #fbf1df;
-  color: #72594b;
-  font: 400 11px/1.5 Arial, Helvetica, sans-serif;
-}
-
 .formFooter {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 14px 0 0 3px;
-}
-
-.counter {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-  padding: 2px 4px;
-  background: #fbf1df;
-  color: #785d4c;
-  font: 400 10px/1.45 Arial, Helvetica, sans-serif;
+  margin: 14px 0 0;
 }
 
 .submitButton {
@@ -385,13 +365,15 @@
   .formFooter {
     align-items: stretch;
     flex-direction: column;
-    gap: 10px;
+    gap: 0;
   }
 
   .submitButton {
-    align-self: flex-end;
-    min-width: min(150px, 100%);
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
     max-width: 100%;
+    box-sizing: border-box;
   }
 
   .pageSheet {
@@ -408,8 +390,6 @@
     padding: 48px 34px 26px 42px;
   }
 
-  .helper,
-  .counter,
   .storageNotice,
   .feedback {
     font-size: 9px;

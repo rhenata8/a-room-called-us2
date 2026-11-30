@@ -79,16 +79,10 @@ export default function SliceForTiyoForm() {
               maxLength={MAX_MESSAGE_LENGTH}
               required
               aria-invalid={isInvalid || undefined}
-              aria-describedby="message-guidance message-counter message-feedback"
+              aria-describedby="message-feedback"
               placeholder="Tulis ucapanmu di sini…"
             />
-            <p className={styles.helper} id="message-guidance">
-              Maksimal {MAX_EXPLICIT_LINES} baris. Teks akan mengikuti garis kertas.
-            </p>
             <div className={styles.formFooter}>
-              <p className={styles.counter} id="message-counter">
-                {message.length}/{MAX_MESSAGE_LENGTH} karakter · {lineCount}/{MAX_EXPLICIT_LINES} baris
-              </p>
               <button
                 className={styles.submitButton}
                 type="submit"
