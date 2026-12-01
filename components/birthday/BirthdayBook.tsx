@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import styles from "./birthday-book.module.css";
 import { useGuestMessages } from "@/components/guest-messages/GuestMessagesProvider";
 
@@ -475,25 +475,6 @@ function ThirteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
 
 function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   const [isLetterOpen, setIsLetterOpen] = useState(false);
-  const letterScrollRef = useRef<HTMLDivElement>(null);
-  const touchStartRef = useRef<{ y: number; scrollTop: number } | null>(null);
-
-  const handleLetterTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    const touch = event.touches[0];
-    touchStartRef.current = {
-      y: touch.clientY,
-      scrollTop: letterScrollRef.current?.scrollTop ?? 0,
-    };
-  };
-
-  const handleLetterTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
-    const start = touchStartRef.current;
-    const body = letterScrollRef.current;
-    const touch = event.touches[0];
-    if (!start || !body || !touch) return;
-    event.preventDefault();
-    body.scrollTop = start.scrollTop + start.y - touch.clientY;
-  };
 
   return (
     <BookPage
@@ -526,15 +507,23 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
           <div
             className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}
             data-page-interactive
-            ref={letterScrollRef}
             onClick={(event) => event.stopPropagation()}
             onWheel={(event) => event.stopPropagation()}
-            onTouchStart={handleLetterTouchStart}
-            onTouchMove={handleLetterTouchMove}
-            onTouchEnd={() => {
-              touchStartRef.current = null;
-            }}
           >
+            {isLetterOpen ? (
+              <button
+                type="button"
+                className={styles.letterCloseButton}
+                data-page-interactive
+                aria-label="Close the birthday letter"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setIsLetterOpen(false);
+                }}
+              >
+                ×
+              </button>
+            ) : null}
             <span className={styles.letterEyebrow}>Happy Birthday, Cintaku</span>
             <span className={styles.letterOpenHint}>
               {isLetterOpen ? "A letter for you" : "Click the heart to read"}

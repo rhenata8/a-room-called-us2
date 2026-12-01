@@ -1179,17 +1179,33 @@
 
 .letterPaperOpen {
   z-index: 5;
-  left: 6%;
-  width: 88%;
-  height: 92%;
-  padding: 7% 8%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: none;
-  -webkit-overflow-scrolling: touch;
+  top: -8%;
+  left: -12%;
+  width: 124%;
+  height: 116%;
+  padding: 6% 7%;
+  overflow: visible;
+  touch-action: auto;
   box-shadow: 0 12px 28px rgba(49, 20, 17, 0.27);
-  transform: translateY(-7%) rotate(-0.5deg);
+  transform: rotate(-0.5deg);
+}
+
+.letterCloseButton {
+  position: absolute;
+  top: 2.5%;
+  right: 3%;
+  z-index: 2;
+  display: grid;
+  width: clamp(20px, 3vw, 32px);
+  height: clamp(20px, 3vw, 32px);
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(118, 28, 42, 0.28);
+  border-radius: 50%;
+  color: #7f2535;
+  background: rgba(255, 248, 235, 0.88);
+  cursor: pointer;
+  font: 400 clamp(17px, 2.4vw, 25px)/1 Georgia, serif;
 }
 
 .letterEyebrow {
@@ -1211,10 +1227,10 @@
   min-height: 0;
   flex: 0 0 auto;
   box-sizing: border-box;
-  margin-top: 7%;
+  margin-top: 5%;
   overflow: visible;
   color: #47322e;
-  font: 500 clamp(10px, 1.45vw, 15px)/24px Georgia, "Times New Roman", serif;
+  font: 500 clamp(8px, 1.25vw, 14px)/1.42 Georgia, "Times New Roman", serif;
   opacity: 0;
   visibility: hidden;
   transform: translateY(5px);
@@ -1222,7 +1238,7 @@
 }
 
 .letterBody p {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 }
 
 .letterPaperOpen .letterBody {
@@ -1350,18 +1366,19 @@
   .fourteenthLayout { padding: 4%; }
   .letterEnvelope { width: 92%; height: 84%; }
   .letterPaper { left: 8%; width: 84%; height: 88%; padding: 7% 8%; transform: translateY(8%); }
-  .letterPaperOpen { left: 5%; width: 90%; height: 94%; padding: 7% 8%; transform: translateY(-6%) rotate(-0.5deg); }
+  .letterPaperOpen { top: -10%; left: -10%; width: 120%; height: 120%; padding: 6% 7%; transform: rotate(-0.5deg); }
   .letterEyebrow { font-size: clamp(10px, 2.5vw, 14px); }
   .letterOpenHint { font-size: clamp(7px, 1.8vw, 9px); }
   .letterBody {
     height: auto;
     flex-basis: auto;
-    margin-top: 6%;
+    margin-top: 4%;
     padding-right: 4px;
-    font-size: clamp(10px, 2.55vw, 13px);
-    line-height: 24px;
+    font-size: clamp(8px, 2.2vw, 12px);
+    line-height: 1.38;
     overflow: visible;
   }
+  .letterBody p { margin-bottom: 4px; }
   .envelopeSeal { width: clamp(24px, 6vw, 29px); font-size: clamp(11px, 3vw, 15px); }
 }
 
