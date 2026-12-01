@@ -5,19 +5,15 @@ import { useRef, useState, type FormEvent } from "react";
 import { useGuestMessages } from "@/components/guest-messages/GuestMessagesProvider";
 import styles from "./slice-for-tiyo.module.css";
 
-const MAX_MESSAGE_LENGTH = 280;
-const MAX_EXPLICIT_LINES = 8;
-
-type Feedback = "idle" | "saving" | "success" | "failed" | "empty" | "tooManyLines";
+type Feedback = "idle" | "saving" | "success" | "failed" | "empty";
 
 export default function SliceForTiyoForm() {
   const { isAvailable, submitMessage } = useGuestMessages();
   const [message, setMessage] = useState("");
   const [feedback, setFeedback] = useState<Feedback>("idle");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const lineCount = message.split(/\r\n|\r|\n/).length;
   const isSaving = feedback === "saving";
-  const isInvalid = feedback === "empty" || feedback === "tooManyLines";
+  const isInvalid = feedback === "empty";
 
   const feedbackText = {
     idle: "",
@@ -25,7 +21,6 @@ export default function SliceForTiyoForm() {
     success: "Ucapanmu sudah tersimpan dan masuk ke halaman terakhir buku. Terima kasih!",
     failed: "Ucapan belum terkirim. Periksa koneksi lalu coba lagi.",
     empty: "Tulis ucapan untuk Tyo sebelum mengirim.",
-    tooManyLines: `Batasi ucapan menjadi ${MAX_EXPLICIT_LINES} baris atau kurang.`,
   }[feedback];
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -33,12 +28,6 @@ export default function SliceForTiyoForm() {
 
     if (!message.trim()) {
       setFeedback("empty");
-      textareaRef.current?.focus();
-      return;
-    }
-
-    if (lineCount > MAX_EXPLICIT_LINES) {
-      setFeedback("tooManyLines");
       textareaRef.current?.focus();
       return;
     }
@@ -76,7 +65,6 @@ export default function SliceForTiyoForm() {
               value={message}
               onChange={(event) => handleChange(event.target.value)}
               rows={8}
-              maxLength={MAX_MESSAGE_LENGTH}
               required
               aria-invalid={isInvalid || undefined}
               aria-describedby="message-feedback"

@@ -540,18 +540,69 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
   );
 }
 
+const GUEST_PAGE_MAX_CHARACTERS = 220;
+const GUEST_PAGE_MAX_LINES = 8;
+
+function wrapGuestLine(line: string): string[] {
+  const chunks: string[] = [];
+  let remaining = line;
+
+  while (remaining.length > GUEST_PAGE_MAX_CHARACTERS) {
+    let splitAt = remaining.lastIndexOf(" ", GUEST_PAGE_MAX_CHARACTERS);
+    if (splitAt < 1) splitAt = GUEST_PAGE_MAX_CHARACTERS;
+    chunks.push(remaining.slice(0, splitAt).trimEnd());
+    remaining = remaining.slice(splitAt).trimStart();
+  }
+
+  chunks.push(remaining);
+  return chunks;
+}
+
+function splitGuestMessage(content: string): string[] {
+  const pages: string[] = [];
+  let currentLines: string[] = [];
+  let currentLength = 0;
+
+  const flushPage = () => {
+    if (currentLines.length === 0) return;
+    pages.push(currentLines.join("\n"));
+    currentLines = [];
+    currentLength = 0;
+  };
+
+  for (const sourceLine of content.split(/\r\n|\r|\n/)) {
+    for (const line of wrapGuestLine(sourceLine)) {
+      const nextLength = currentLength + line.length + (currentLines.length > 0 ? 1 : 0);
+      if (
+        currentLines.length >= GUEST_PAGE_MAX_LINES ||
+        nextLength > GUEST_PAGE_MAX_CHARACTERS
+      ) {
+        flushPage();
+      }
+
+      currentLines.push(line);
+      currentLength += line.length + (currentLines.length > 1 ? 1 : 0);
+    }
+  }
+
+  flushPage();
+  return pages.length > 0 ? pages : [content];
+}
+
 function GuestMessagePage({
   isOpen,
   onTurn,
   message,
   pageNumber,
   side,
+  continued = false,
 }: {
   isOpen: boolean;
   onTurn: () => void;
   message: string;
   pageNumber: number;
   side: "left" | "right";
+  continued?: boolean;
 }) {
   return (
     <BookPage
@@ -561,7 +612,9 @@ function GuestMessagePage({
       onTurn={onTurn}
     >
       <article className={styles.guestMessageContent}>
-        <p className={styles.guestMessageKicker}>A slice for Tiyo</p>
+        <p className={styles.guestMessageKicker}>
+          A slice for Tiyo{continued ? " · continued" : ""}
+        </p>
         <p className={styles.guestMessageText}>{message}</p>
       </article>
     </BookPage>
@@ -573,7 +626,13 @@ export default function BirthdayBook() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const { messages } = useGuestMessages();
   const guestMessages = messages;
-  const totalSpreads = 7 + Math.ceil(guestMessages.length / 2);
+  const guestPages = guestMessages.flatMap((message) =>
+    splitGuestMessage(message.content).map((content, continuationIndex) => ({
+      content,
+      continued: continuationIndex > 0,
+    })),
+  );
+  const totalSpreads = 7 + Math.ceil(guestPages.length / 2);
 
   const closeOrOpenBook = () => {
     if (isOpen) setSpreadIndex(0);
@@ -643,24 +702,26 @@ export default function BirthdayBook() {
               </>
             ) : (
               <>
-                {guestMessages[(spreadIndex - 7) * 2] ? (
+                {guestPages[(spreadIndex - 7) * 2] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("left")}
-                    message={guestMessages[(spreadIndex - 7) * 2].content}
+                    message={guestPages[(spreadIndex - 7) * 2].content}
                     pageNumber={(spreadIndex - 7) * 2 + 15}
                     side="left"
+                    continued={guestPages[(spreadIndex - 7) * 2].continued}
                   />
                 ) : (
                   <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
                 )}
-                {guestMessages[(spreadIndex - 7) * 2 + 1] ? (
+                {guestPages[(spreadIndex - 7) * 2 + 1] ? (
                   <GuestMessagePage
                     isOpen={isOpen}
                     onTurn={() => turnPage("right")}
-                    message={guestMessages[(spreadIndex - 7) * 2 + 1].content}
+                    message={guestPages[(spreadIndex - 7) * 2 + 1].content}
                     pageNumber={(spreadIndex - 7) * 2 + 16}
                     side="right"
+                    continued={guestPages[(spreadIndex - 7) * 2 + 1].continued}
                   />
                 ) : (
                   <div className={`${styles.page} ${styles.guestMessagePage}`} aria-hidden="true" />
