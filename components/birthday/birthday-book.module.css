@@ -1201,9 +1201,10 @@
 .letterBody {
   display: block;
   width: 100%;
-  height: 0;
+  height: 58%;
   min-height: 0;
-  flex: 1 1 auto;
+  flex: 0 0 58%;
+  box-sizing: border-box;
   margin-top: 7%;
   overflow-x: hidden;
   overflow-y: scroll;
@@ -1351,7 +1352,8 @@
   .letterEyebrow { font-size: clamp(10px, 2.5vw, 14px); }
   .letterOpenHint { font-size: clamp(7px, 1.8vw, 9px); }
   .letterBody {
-    height: 0;
+    height: 58%;
+    flex-basis: 58%;
     margin-top: 6%;
     padding-right: 4px;
     font-size: clamp(10px, 2.55vw, 13px);
