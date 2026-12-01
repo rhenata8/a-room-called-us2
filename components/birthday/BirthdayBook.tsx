@@ -484,7 +484,24 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
       onTurn={onTurn}
       hasInteractiveContent
     >
-      <div className={styles.fourteenthLayout}>
+      <div
+        className={styles.fourteenthLayout}
+        onClick={(event) => {
+          if (isLetterOpen) return;
+          const seal = event.currentTarget.querySelector<HTMLButtonElement>("[data-envelope-seal]");
+          const bounds = seal?.getBoundingClientRect();
+          if (
+            bounds &&
+            event.clientX >= bounds.left - 6 &&
+            event.clientX <= bounds.right + 6 &&
+            event.clientY >= bounds.top - 6 &&
+            event.clientY <= bounds.bottom + 6
+          ) {
+            event.stopPropagation();
+            setIsLetterOpen(true);
+          }
+        }}
+      >
         <div className={`${styles.letterEnvelope} ${isLetterOpen ? styles.letterEnvelopeOpen : ""}`}>
           <div className={styles.envelopeBack} aria-hidden="true" />
           <div className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}>
@@ -522,22 +539,23 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
             </div>
           </div>
           <div className={styles.envelopePocket} aria-hidden="true" />
-          <button
-            type="button"
-            className={`${styles.envelopeSeal} ${isLetterOpen ? styles.envelopeSealOpen : ""}`}
-            data-page-interactive
-            aria-expanded={isLetterOpen}
-            aria-controls="birthday-page-14-letter-body"
-            aria-label={isLetterOpen ? "Birthday letter is open" : "Open the birthday letter"}
-            tabIndex={isOpen ? 0 : -1}
-            onClick={(event) => {
-              event.stopPropagation();
-              setIsLetterOpen(true);
-            }}
-          >
-            ♥
-          </button>
         </div>
+        <button
+          type="button"
+          className={`${styles.envelopeSeal} ${isLetterOpen ? styles.envelopeSealOpen : ""}`}
+          data-page-interactive
+          data-envelope-seal
+          aria-expanded={isLetterOpen}
+          aria-controls="birthday-page-14-letter-body"
+          aria-label={isLetterOpen ? "Birthday letter is open" : "Open the birthday letter"}
+          tabIndex={isOpen && !isLetterOpen ? 0 : -1}
+          onClick={(event) => {
+            event.stopPropagation();
+            setIsLetterOpen(true);
+          }}
+        >
+          ♥
+        </button>
       </div>
     </BookPage>
   );

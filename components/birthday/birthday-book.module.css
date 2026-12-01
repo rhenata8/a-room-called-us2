@@ -1258,7 +1258,7 @@
 .envelopeSeal {
   position: absolute;
   z-index: 6;
-  bottom: 17%;
+  top: 69%;
   left: 50%;
   display: grid;
   width: clamp(24px, 4vw, 38px);
@@ -1275,12 +1275,12 @@
   box-shadow: 0 2px 5px rgba(40, 10, 14, 0.28);
   cursor: pointer;
   font: 700 clamp(12px, 2vw, 18px)/1 Georgia, serif;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
 }
 
 .envelopeSeal:hover {
   background: #fff5df;
-  transform: translateX(-50%) scale(1.08);
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .envelopeSeal:focus-visible {
@@ -1289,7 +1289,8 @@
 }
 
 .envelopeSealOpen {
-  z-index: 4;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 @media (max-width: 640px) {
