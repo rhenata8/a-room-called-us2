@@ -506,15 +506,20 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
           <div className={styles.envelopeBack} aria-hidden="true" />
           <div
             className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}
+            data-page-interactive
             onClick={(event) => event.stopPropagation()}
             onWheel={(event) => event.stopPropagation()}
-            onTouchMove={(event) => event.stopPropagation()}
           >
             <span className={styles.letterEyebrow}>Happy Birthday, Cintaku</span>
             <span className={styles.letterOpenHint}>
               {isLetterOpen ? "A letter for you" : "Click the heart to read"}
             </span>
-            <div id="birthday-page-14-letter-body" className={styles.letterBody} aria-hidden={!isLetterOpen}>
+            <div
+              id="birthday-page-14-letter-body"
+              className={styles.letterBody}
+              data-page-interactive
+              aria-hidden={!isLetterOpen}
+            >
               <p>
                 Today is one of my favorite days of the year, because its the day the world was
                 gifted with u. Looking back at everything we&apos;ve shared, i find myself endlessly
@@ -566,8 +571,8 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
   );
 }
 
-const GUEST_PAGE_MAX_CHARACTERS = 260;
-const GUEST_PAGE_MAX_LINES = 17;
+const GUEST_PAGE_MAX_CHARACTERS = 900;
+const GUEST_PAGE_MAX_LINES = 28;
 
 function wrapGuestLine(line: string): string[] {
   const chunks: string[] = [];
