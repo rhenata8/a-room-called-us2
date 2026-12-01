@@ -475,20 +475,20 @@ function ThirteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
 
 function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   const [isLetterOpen, setIsLetterOpen] = useState(false);
-  const letterBodyRef = useRef<HTMLDivElement>(null);
+  const letterScrollRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ y: number; scrollTop: number } | null>(null);
 
   const handleLetterTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
     const touch = event.touches[0];
     touchStartRef.current = {
       y: touch.clientY,
-      scrollTop: letterBodyRef.current?.scrollTop ?? 0,
+      scrollTop: letterScrollRef.current?.scrollTop ?? 0,
     };
   };
 
   const handleLetterTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
     const start = touchStartRef.current;
-    const body = letterBodyRef.current;
+    const body = letterScrollRef.current;
     const touch = event.touches[0];
     if (!start || !body || !touch) return;
     event.preventDefault();
@@ -526,8 +526,14 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
           <div
             className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}
             data-page-interactive
+            ref={letterScrollRef}
             onClick={(event) => event.stopPropagation()}
             onWheel={(event) => event.stopPropagation()}
+            onTouchStart={handleLetterTouchStart}
+            onTouchMove={handleLetterTouchMove}
+            onTouchEnd={() => {
+              touchStartRef.current = null;
+            }}
           >
             <span className={styles.letterEyebrow}>Happy Birthday, Cintaku</span>
             <span className={styles.letterOpenHint}>
@@ -537,12 +543,6 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
               id="birthday-page-14-letter-body"
               className={styles.letterBody}
               data-page-interactive
-              ref={letterBodyRef}
-              onTouchStart={handleLetterTouchStart}
-              onTouchMove={handleLetterTouchMove}
-              onTouchEnd={() => {
-                touchStartRef.current = null;
-              }}
               aria-hidden={!isLetterOpen}
             >
               <p>
@@ -682,11 +682,11 @@ export default function BirthdayBook() {
   const [spreadIndex, setSpreadIndex] = useState(0);
   const { messages } = useGuestMessages();
   const guestMessages = messages.slice(5);
-  const guestPages = splitGuestMessage(guestMessages.map((message) => message.content).join("\n\n")).map(
-    (content, continuationIndex) => ({
+  const guestPages = guestMessages.flatMap((message) =>
+    splitGuestMessage(message.content).map((content, continuationIndex) => ({
       content,
       continued: continuationIndex > 0,
-    }),
+    })),
   );
   const totalSpreads = 7 + Math.ceil(guestPages.length / 2);
 
