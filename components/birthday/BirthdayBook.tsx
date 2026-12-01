@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import styles from "./birthday-book.module.css";
 import { useGuestMessages } from "@/components/guest-messages/GuestMessagesProvider";
 
@@ -475,6 +475,25 @@ function ThirteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
 
 function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   const [isLetterOpen, setIsLetterOpen] = useState(false);
+  const letterBodyRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ y: number; scrollTop: number } | null>(null);
+
+  const handleLetterTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStartRef.current = {
+      y: touch.clientY,
+      scrollTop: letterBodyRef.current?.scrollTop ?? 0,
+    };
+  };
+
+  const handleLetterTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const body = letterBodyRef.current;
+    const touch = event.touches[0];
+    if (!start || !body || !touch) return;
+    event.preventDefault();
+    body.scrollTop = start.scrollTop + start.y - touch.clientY;
+  };
 
   return (
     <BookPage
@@ -518,6 +537,12 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
               id="birthday-page-14-letter-body"
               className={styles.letterBody}
               data-page-interactive
+              ref={letterBodyRef}
+              onTouchStart={handleLetterTouchStart}
+              onTouchMove={handleLetterTouchMove}
+              onTouchEnd={() => {
+                touchStartRef.current = null;
+              }}
               aria-hidden={!isLetterOpen}
             >
               <p>
@@ -571,8 +596,8 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
   );
 }
 
-const GUEST_PAGE_MAX_CHARACTERS = 900;
-const GUEST_PAGE_MAX_LINES = 28;
+const GUEST_PAGE_MAX_CHARACTERS = 1100;
+const GUEST_PAGE_MAX_LINES = 25;
 
 function wrapGuestLine(line: string): string[] {
   const chunks: string[] = [];
@@ -656,12 +681,12 @@ export default function BirthdayBook() {
   const [isOpen, setIsOpen] = useState(false);
   const [spreadIndex, setSpreadIndex] = useState(0);
   const { messages } = useGuestMessages();
-  const guestMessages = messages;
-  const guestPages = guestMessages.flatMap((message) =>
-    splitGuestMessage(message.content).map((content, continuationIndex) => ({
+  const guestMessages = messages.slice(5);
+  const guestPages = splitGuestMessage(guestMessages.map((message) => message.content).join("\n\n")).map(
+    (content, continuationIndex) => ({
       content,
       continued: continuationIndex > 0,
-    })),
+    }),
   );
   const totalSpreads = 7 + Math.ceil(guestPages.length / 2);
 
@@ -734,7 +759,7 @@ export default function BirthdayBook() {
                     isOpen={isOpen}
                     onTurn={() => turnPage("left")}
                     message={guestPages[(spreadIndex - 7) * 2].content}
-                    pageNumber={(spreadIndex - 7) * 2 + 15}
+                    pageNumber={(spreadIndex - 7) * 2 + 20}
                     side="left"
                     continued={guestPages[(spreadIndex - 7) * 2].continued}
                   />
@@ -746,7 +771,7 @@ export default function BirthdayBook() {
                     isOpen={isOpen}
                     onTurn={() => turnPage("right")}
                     message={guestPages[(spreadIndex - 7) * 2 + 1].content}
-                    pageNumber={(spreadIndex - 7) * 2 + 16}
+                    pageNumber={(spreadIndex - 7) * 2 + 21}
                     side="right"
                     continued={guestPages[(spreadIndex - 7) * 2 + 1].continued}
                   />

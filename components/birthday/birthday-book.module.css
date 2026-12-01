@@ -1208,7 +1208,7 @@
   overflow-x: hidden;
   overflow-y: scroll;
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  touch-action: none;
   -webkit-overflow-scrolling: touch;
   color: #47322e;
   font: 500 clamp(10px, 1.45vw, 15px)/24px Georgia, "Times New Roman", serif;
