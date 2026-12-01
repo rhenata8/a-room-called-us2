@@ -180,7 +180,7 @@ export default function EntranceScene({
     });
 
     const darkRoomMaterial = new THREE.MeshStandardMaterial({
-      color: "#6b4759",
+      color: "#f4c7d6",
       roughness: 0.95,
       metalness: 0,
     });
@@ -590,6 +590,36 @@ export default function EntranceScene({
     openingMesh.position.z = -0.22;
     openingMesh.receiveShadow = true;
     doorRig.add(openingMesh);
+
+    // A small living-room preview replaces the flat dark wall behind the door.
+    // It stays behind the doors and becomes visible during the opening animation.
+    const previewWall = new THREE.MeshStandardMaterial({
+      color: "#f7dce5",
+      roughness: 0.92,
+    });
+    const previewSofa = new THREE.MeshStandardMaterial({
+      color: "#e89ab9",
+      roughness: 0.72,
+    });
+    const previewWood = new THREE.MeshStandardMaterial({
+      color: "#b97955",
+      roughness: 0.78,
+    });
+    const previewGreen = new THREE.MeshStandardMaterial({
+      color: "#7a9d73",
+      roughness: 0.8,
+    });
+
+    addBox(doorRig, 2.55, 2.45, 0.035, previewWall, 0, 1.85, -0.16);
+    addBox(doorRig, 2.25, 0.55, 0.28, previewSofa, 0, 0.78, -0.03);
+    addBox(doorRig, 2.35, 0.18, 0.34, previewSofa, 0, 1.18, -0.02);
+    addBox(doorRig, 1.52, 0.11, 0.75, previewWood, 0, 0.28, 0.02);
+    addBox(doorRig, 0.1, 0.55, 0.1, previewWood, -0.62, 0.02, 0.02);
+    addBox(doorRig, 0.1, 0.55, 0.1, previewWood, 0.62, 0.02, 0.02);
+    addBox(doorRig, 0.42, 0.52, 0.34, previewGreen, 0.82, 0.63, -0.02);
+    addSphere(doorRig, 0.16, previewGreen, 0.82, 1.02, -0.03);
+    addBox(doorRig, 0.62, 0.72, 0.035, frameLightMaterial, -0.78, 1.95, -0.1);
+    addBox(doorRig, 0.48, 0.58, 0.02, previewSofa, -0.78, 1.95, -0.075);
 
     // side posts
     addBox(doorRig, 0.28, 2.78, 0.34, frameMaterial, -1.58, 1.39, 0.02);

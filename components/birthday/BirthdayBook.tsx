@@ -504,7 +504,12 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
       >
         <div className={`${styles.letterEnvelope} ${isLetterOpen ? styles.letterEnvelopeOpen : ""}`}>
           <div className={styles.envelopeBack} aria-hidden="true" />
-          <div className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}>
+          <div
+            className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}
+            onClick={(event) => event.stopPropagation()}
+            onWheel={(event) => event.stopPropagation()}
+            onTouchMove={(event) => event.stopPropagation()}
+          >
             <span className={styles.letterEyebrow}>Happy Birthday, Cintaku</span>
             <span className={styles.letterOpenHint}>
               {isLetterOpen ? "A letter for you" : "Click the heart to read"}
@@ -561,8 +566,8 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
   );
 }
 
-const GUEST_PAGE_MAX_CHARACTERS = 220;
-const GUEST_PAGE_MAX_LINES = 8;
+const GUEST_PAGE_MAX_CHARACTERS = 260;
+const GUEST_PAGE_MAX_LINES = 17;
 
 function wrapGuestLine(line: string): string[] {
   const chunks: string[] = [];
@@ -675,10 +680,6 @@ export default function BirthdayBook() {
   return (
     <section className={styles.experience} aria-label="Birthday keepsake book">
       <h1 className={styles.visuallyHidden}>With all my Love</h1>
-      <p className={styles.instruction}>
-        {isOpen ? "Click a page to turn it" : "Click the cover to open"}
-      </p>
-
       <div className={styles.stage}>
         <div className={`${styles.book} ${isOpen ? styles.open : styles.closed}`}>
           <div
@@ -797,18 +798,14 @@ export default function BirthdayBook() {
         </div>
       </div>
 
-      <div className={styles.music}>
-        <p className={styles.musicTitle}>Berhasil <span>— Perunggu</span></p>
-        <audio
-          className={styles.musicPlayer}
-          src="/sounds/Perunggu%20-%20Berhasil%20%28Official%20Lyric%20Video%29.mp3"
-          controls
-          autoPlay
-          loop
-          preload="auto"
-          aria-label="Berhasil oleh Perunggu, diputar berulang"
-        />
-      </div>
+      <audio
+        className={styles.musicPlayer}
+        src="/sounds/Perunggu%20-%20Berhasil%20%28Official%20Lyric%20Video%29.mp3"
+        autoPlay
+        loop
+        preload="auto"
+        aria-label="Musik latar"
+      />
     </section>
   );
 }

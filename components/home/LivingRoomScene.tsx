@@ -307,6 +307,22 @@ export default function LivingRoomScene() {
       frameRaycaster.setFromCamera(new THREE.Vector2(x, y), camera);
       return frameRaycaster.intersectObject(birthdayFrame, true).length > 0;
     };
+    const moveCamera = (forwardInput: number, rightInput: number, distance: number) => {
+      const inputLength = Math.hypot(forwardInput, rightInput) || 1;
+      const normalizedDistance = distance / inputLength;
+      const forwardX = -Math.sin(yaw);
+      const forwardZ = -Math.cos(yaw);
+      const rightX = Math.cos(yaw);
+      const rightZ = -Math.sin(yaw);
+      camera.position.x +=
+        (forwardX * forwardInput + rightX * rightInput) * normalizedDistance;
+      camera.position.z +=
+        (forwardZ * forwardInput + rightZ * rightInput) * normalizedDistance;
+      const wallLimit = 6.35;
+      camera.position.x = THREE.MathUtils.clamp(camera.position.x, -wallLimit, wallLimit);
+      camera.position.z = THREE.MathUtils.clamp(camera.position.z, -wallLimit, wallLimit);
+      cameraLookChanged = true;
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       if (controlKeys.has(key)) {
@@ -354,13 +370,18 @@ export default function LivingRoomScene() {
           suppressNextClick = true;
           const deltaX = event.clientX - previousPointerX;
           const deltaY = event.clientY - previousPointerY;
-          const sensitivity = 0.004;
-          yaw -= deltaX * sensitivity;
-          pitch = THREE.MathUtils.clamp(
-            pitch - deltaY * sensitivity,
-            -1.2,
-            1.2
-          );
+          if (event.pointerType === "touch" && Math.abs(deltaY) > Math.abs(deltaX)) {
+            // On phones, a vertical swipe is the missing forward/back control.
+            moveCamera(deltaY < 0 ? 1 : -1, 0, Math.min(Math.abs(deltaY) * 0.014, 0.16));
+          } else {
+            const sensitivity = 0.004;
+            yaw -= deltaX * sensitivity;
+            pitch = THREE.MathUtils.clamp(
+              pitch - deltaY * sensitivity,
+              -1.2,
+              1.2
+            );
+          }
           cameraLookChanged = true;
         }
         previousPointerX = event.clientX;
@@ -1880,20 +1901,7 @@ export default function LivingRoomScene() {
       const rightInput =
         Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
       if (forwardInput || rightInput) {
-        const inputLength = Math.hypot(forwardInput, rightInput) || 1;
-        const distance = 3.2 * delta / inputLength;
-        const forwardX = -Math.sin(yaw);
-        const forwardZ = -Math.cos(yaw);
-        const rightX = Math.cos(yaw);
-        const rightZ = -Math.sin(yaw);
-        camera.position.x +=
-          (forwardX * forwardInput + rightX * rightInput) * distance;
-        camera.position.z +=
-          (forwardZ * forwardInput + rightZ * rightInput) * distance;
-
-        const wallLimit = 6.35;
-        camera.position.x = THREE.MathUtils.clamp(camera.position.x, -wallLimit, wallLimit);
-        camera.position.z = THREE.MathUtils.clamp(camera.position.z, -wallLimit, wallLimit);
+        moveCamera(forwardInput, rightInput, 3.2 * delta);
         cameraChanged = true;
       }
       camera.position.y = 1.65;

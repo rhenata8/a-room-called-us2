@@ -51,11 +51,6 @@ export default function EntrancePage() {
       <div className="room-baseboard" />
       <div className="room-floor-line" />
 
-      <header className="room-topbar">
-        <span>A LITTLE PLACE FOR US</span>
-        <span>EST. 30 · 03</span>
-      </header>
-
       <main className="room-main">
         <div className="door-stage">
           <div className="wall-sconce wall-sconce-left" aria-hidden="true">
@@ -129,10 +124,6 @@ export default function EntrancePage() {
         </div>
       </main>
 
-      <footer className="room-footer">
-        <span>MADE OF LITTLE MOMENTS</span>
-        <span>KEPT JUST FOR US ♡</span>
-      </footer>
     </div>
   );
 }
