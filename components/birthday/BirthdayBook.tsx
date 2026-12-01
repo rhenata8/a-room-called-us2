@@ -479,7 +479,7 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
   return (
     <BookPage
       className={`${styles.page} ${styles.fourteenthPage} ${styles.clickablePage}`}
-      label="Page 14. Click the paper to read the letter, or click elsewhere to turn the page."
+      label="Page 14. Click the heart seal to open the letter, or click elsewhere to turn to pages 15 and 16."
       isOpen={isOpen}
       onTurn={onTurn}
       hasInteractiveContent
@@ -487,21 +487,10 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
       <div className={styles.fourteenthLayout}>
         <div className={`${styles.letterEnvelope} ${isLetterOpen ? styles.letterEnvelopeOpen : ""}`}>
           <div className={styles.envelopeBack} aria-hidden="true" />
-          <button
-            type="button"
-            className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}
-            data-page-interactive
-            aria-expanded={isLetterOpen}
-            aria-controls="birthday-page-14-letter-body"
-            aria-label={isLetterOpen ? "Close the birthday letter" : "Click the paper to read the birthday letter"}
-            onClick={(event) => {
-              event.stopPropagation();
-              setIsLetterOpen((current) => !current);
-            }}
-          >
+          <div className={`${styles.letterPaper} ${isLetterOpen ? styles.letterPaperOpen : ""}`}>
             <span className={styles.letterEyebrow}>Happy Birthday, Cintaku</span>
             <span className={styles.letterOpenHint}>
-              {isLetterOpen ? "Tap to fold" : "Click the paper to read"}
+              {isLetterOpen ? "A letter for you" : "Click the heart to read"}
             </span>
             <div id="birthday-page-14-letter-body" className={styles.letterBody} aria-hidden={!isLetterOpen}>
               <p>
@@ -531,9 +520,23 @@ function FourteenthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => voi
                 Forever yours,<br />your pcar kecilllll eternally a princess
               </p>
             </div>
-          </button>
+          </div>
           <div className={styles.envelopePocket} aria-hidden="true" />
-          <span className={styles.envelopeSeal} aria-hidden="true">♥</span>
+          <button
+            type="button"
+            className={`${styles.envelopeSeal} ${isLetterOpen ? styles.envelopeSealOpen : ""}`}
+            data-page-interactive
+            aria-expanded={isLetterOpen}
+            aria-controls="birthday-page-14-letter-body"
+            aria-label={isLetterOpen ? "Birthday letter is open" : "Open the birthday letter"}
+            tabIndex={isOpen ? 0 : -1}
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsLetterOpen(true);
+            }}
+          >
+            ♥
+          </button>
         </div>
       </div>
     </BookPage>

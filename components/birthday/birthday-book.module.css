@@ -1183,14 +1183,8 @@
   background: repeating-linear-gradient(to bottom, #fff8eb 0 23px, rgba(147, 58, 61, 0.14) 24px 25px);
   box-shadow: 0 3px 12px rgba(49, 20, 17, 0.16);
   text-align: left;
-  cursor: pointer;
   transform: translateY(8%);
   transition: transform 650ms cubic-bezier(0.2, 0.72, 0.22, 1), width 650ms ease, left 650ms ease, height 650ms ease, box-shadow 650ms ease;
-}
-
-.letterPaper:focus-visible {
-  outline: 2px solid #711a2a;
-  outline-offset: 3px;
 }
 
 .letterPaperOpen {
@@ -1263,21 +1257,39 @@
 
 .envelopeSeal {
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   bottom: 17%;
   left: 50%;
   display: grid;
-  width: clamp(22px, 4vw, 38px);
+  width: clamp(24px, 4vw, 38px);
+  min-width: 24px;
+  min-height: 24px;
   aspect-ratio: 1;
   place-items: center;
+  padding: 0;
   border: 1px solid rgba(118, 28, 42, 0.3);
   border-radius: 50%;
+  appearance: none;
   color: #8a2435;
   background: #f5e5cb;
   box-shadow: 0 2px 5px rgba(40, 10, 14, 0.28);
+  cursor: pointer;
   font: 700 clamp(12px, 2vw, 18px)/1 Georgia, serif;
   transform: translateX(-50%);
-  pointer-events: none;
+}
+
+.envelopeSeal:hover {
+  background: #fff5df;
+  transform: translateX(-50%) scale(1.08);
+}
+
+.envelopeSeal:focus-visible {
+  outline: 2px solid #711a2a;
+  outline-offset: 3px;
+}
+
+.envelopeSealOpen {
+  z-index: 4;
 }
 
 @media (max-width: 640px) {
@@ -1327,7 +1339,7 @@
   .letterEyebrow { font-size: clamp(10px, 2.5vw, 14px); }
   .letterOpenHint { font-size: clamp(7px, 1.8vw, 9px); }
   .letterBody { gap: 4px; margin-top: 6%; font-size: clamp(8px, 2.15vw, 10px); line-height: 1.3; }
-  .envelopeSeal { width: clamp(20px, 6vw, 29px); font-size: clamp(11px, 3vw, 15px); }
+  .envelopeSeal { width: clamp(24px, 6vw, 29px); font-size: clamp(11px, 3vw, 15px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
