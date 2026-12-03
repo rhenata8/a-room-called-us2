@@ -158,6 +158,31 @@ function ThirdPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) 
   );
 }
 
+const loveReasons = [
+  "The way your eyes light up when you talk about things you love.",
+  "Your smile, which can turn my worst day around in seconds.",
+  "How safe, calm, and at home I feel whenever I am with you.",
+  "Your kindness toward others, even when no one is watching.",
+  "The way you listen to me with genuine attention and care.",
+  "Your laugh—it is easily one of my favorite sounds in the world.",
+  "How you make ordinary, quiet days feel deeply special.",
+  "Your patience when things do not go according to plan.",
+  "The way you understand me even when I struggle to put feelings into words.",
+  "Your thoughtfulness in noticing small, everyday details about me.",
+  "How you cheer me on whenever I doubt myself.",
+  "Your resilience and quiet strength when facing difficult days.",
+  "How comfortable silence feels when I am sitting right next to you.",
+  "The way you hold my hand and make me feel truly chosen.",
+  "Your sense of humor and how effortlessly you make me smile.",
+  "How you inspire me to become a better version of myself.",
+  "Your honesty, sincerity, and the values you live by.",
+  "The way you look at me when you think I am not noticing.",
+  "How you celebrate my small wins as if they were your own.",
+  "Your gentle heart and the warmth you bring into my life.",
+  "How easy it is to be completely myself around you.",
+  "Simply who you are—just being you is more than enough.",
+] as const;
+
 function FourthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void }) {
   return (
     <BookPage
@@ -169,9 +194,10 @@ function FourthPage({ isOpen, onTurn }: { isOpen: boolean; onTurn: () => void })
       <div className={styles.loveListContent}>
         <h2 className={styles.loveHeading}>22 Things I Love About You</h2>
         <ol className={styles.loveList} aria-label="22 spaces for reasons I love you">
-          {Array.from({ length: 22 }, (_, index) => index + 1).map((number) => (
-            <li key={number}>
-              <span className={styles.loveNumber}>{String(number).padStart(2, "0")}.</span>
+          {loveReasons.map((reason, index) => (
+            <li key={reason}>
+              <span className={styles.loveNumber}>{String(index + 1).padStart(2, "0")}.</span>
+              <span>{reason}</span>
             </li>
           ))}
         </ol>

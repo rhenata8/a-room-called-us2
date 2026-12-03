@@ -296,7 +296,13 @@
   align-items: center;
   gap: 5px;
   color: #922e2a;
-  font: 600 clamp(8px, 1.1vw, 12px)/1 Georgia, "Times New Roman", serif;
+  font: 600 clamp(7px, 0.95vw, 11px)/1.05 Georgia, "Times New Roman", serif;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.loveList li > span:last-child {
+  min-width: 0;
 }
 
 .loveNumber {
